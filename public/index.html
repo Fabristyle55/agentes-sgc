@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dos agentes de IA para el SGC ISO 9001 de la Panadería El Sol Tucumano (TFI Gestión de la Calidad, UTN FRT).">
+<title>Agentes SGC El Sol Tucumano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: una columna editorial angosta para leer, que se abre a bandas de ancho completo en los agentes y la demo */
+:root{
+  --bg:#f7f6f4; --surface:#ffffff; --ink:#24211e; --muted:#635d57; --line:#e6e2dc;
+  --horno:#26221f; --horno-ink:#f5f2ee; --sol:#b84a22; --sol-soft:#f6e4db; --on-sol:#ffffff;
+  --gestor:#2f7a4b; --gestor-soft:#e2f2e7; --auditor:#7b3359; --auditor-soft:#f4e3ec;
+  --ok:#1f7a4d; --warn:#b07a00; --bad:#b42318;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151312; --surface:#1e1b19; --ink:#ece8e3; --muted:#a59e96; --line:#34302c;
+  --horno:#1b1816; --horno-ink:#f1ede8; --sol:#e07a52; --sol-soft:#3a2219; --on-sol:#1a0f0a;
+  --gestor:#6cc08f; --gestor-soft:#17301f; --auditor:#d58ab0; --auditor-soft:#36192a;
+  --ok:#69c27a; --warn:#e3b54c; --bad:#ef7b6d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151312; --surface:#1e1b19; --ink:#ece8e3; --muted:#a59e96; --line:#34302c;
+  --horno:#1b1816; --horno-ink:#f1ede8; --sol:#e07a52; --sol-soft:#3a2219; --on-sol:#1a0f0a;
+  --gestor:#6cc08f; --gestor-soft:#17301f; --auditor:#d58ab0; --auditor-soft:#36192a;
+  --ok:#69c27a; --warn:#e3b54c; --bad:#ef7b6d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.narrow{max-width:720px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.eyebrow{font:700 1rem/1.2 var(--f-display);color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sol);flex:none}
+.code{font-family:var(--f-mono);font-size:.86em;background:var(--sol-soft);padding:.05em .35em;border-radius:4px;white-space:nowrap}
+section{padding-block:72px}
+section+section{border-top:1px solid var(--line)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+
+/* HERO */
+.hero{background:var(--horno);color:var(--horno-ink);padding-block:56px 64px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+.hero .eyebrow{color:color-mix(in srgb,var(--horno-ink) 70%,transparent)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--sol)}
+.hero .lead{font-size:1.12rem;margin-top:18px;max-width:34em;color:color-mix(in srgb,var(--horno-ink) 88%,transparent)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font:600 .92rem var(--f-body);color:color-mix(in srgb,var(--horno-ink) 75%,transparent)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font:600 .95rem var(--f-body);text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.primary{background:var(--sol);color:var(--on-sol)}
+.btn.ghost{border-color:color-mix(in srgb,var(--horno-ink) 40%,transparent);color:var(--horno-ink);background:transparent}
+.sun{position:relative;aspect-ratio:1;max-width:340px;width:100%;justify-self:center}
+.sun canvas{width:100%;height:100%;display:block}
+.ticket{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffdf4;color:#1b2a2c;border-radius:8px;padding:14px 16px;font:500 .78rem/1.6 var(--f-mono);width:min(78%,230px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ticket b{display:block;font-family:var(--f-display);font-size:.95rem;margin-bottom:6px}
+.ticket .row{display:flex;justify-content:space-between;gap:8px}
+
+/* PROBLEMA */
+.stats{margin-top:36px;border-top:2px solid var(--ink);max-width:860px}
+.stat{display:grid;grid-template-columns:minmax(150px,18rem) 1fr;gap:6px 28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.stat .n{font:800 clamp(1.9rem,4vw,2.6rem)/1 var(--f-display)}
+.stat p{margin:0;font-size:1.08rem}
+
+/* AGENTES */
+.agents{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.agent{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.agent .tag{font:700 .88rem var(--f-display);padding:4px 10px;border-radius:999px;align-self:flex-start}
+.agent.g .tag{background:var(--gestor-soft);color:var(--gestor)}
+.agent.a .tag{background:var(--auditor-soft);color:var(--auditor)}
+.agent h3{font-size:1.6rem}
+.agent ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.agent .phva{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.pill{font:600 .82rem var(--f-body);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+.pill.on{color:var(--ink);border-color:var(--ink)}
+
+/* FLUJO */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 28px;margin-top:32px;align-items:stretch}
+.step{border-top:2px solid var(--ink);padding:14px 0 0;position:relative;min-width:0}
+.step .k{font:700 .88rem var(--f-display);color:var(--muted)}
+.step h4{font:700 1rem var(--f-display);margin:6px 0 6px}
+.step p{font-size:.88rem;color:var(--muted)}
+.skill{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.skill pre{margin:0;background:var(--horno);color:var(--horno-ink);border-radius:var(--r);padding:18px;font:400 .8rem/1.6 var(--f-mono);overflow-x:auto;white-space:pre}
+.skill .notes{display:grid;gap:14px;align-content:start}
+.skill .notes div{border-top:1px solid var(--line);padding-top:12px}
+.skill .notes b{font-family:var(--f-display)}
+
+/* DEMO */
+.demo{background:var(--horno);color:var(--horno-ink)}
+.demo .eyebrow{color:color-mix(in srgb,var(--horno-ink) 70%,transparent)}
+.tabs{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.tab{border:1.5px solid color-mix(in srgb,var(--horno-ink) 35%,transparent);background:transparent;color:var(--horno-ink);border-radius:999px;padding:9px 16px;font:600 .9rem var(--f-body);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--horno-ink);color:var(--horno)}
+.chat{background:var(--surface);color:var(--ink);border-radius:var(--r);margin-top:16px;display:grid;grid-template-rows:auto 1fr auto;min-height:540px;overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-head .who{font:700 1rem var(--f-display)}
+.chat-head .who small{font:500 .78rem var(--f-mono);color:var(--muted);margin-left:8px}
+.chat-head button{background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:500 .8rem var(--f-body);color:var(--muted);cursor:pointer}
+.log{padding:18px 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:560px;min-width:0}
+.msg{max-width:88%;border-radius:12px;padding:12px 14px;font-size:.95rem;min-width:0;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:var(--sol-soft)}
+.msg.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.msg .lbl{font:700 .8rem var(--f-display);color:var(--muted);margin-bottom:6px}
+.msg p+p,.msg p+ul,.msg ul+p,.msg p+ol,.msg ol+p,.msg h5+p,.msg h5+ul{margin-top:8px}
+.msg ul,.msg ol{margin:6px 0 0;padding-left:1.2em}
+.msg h5{font:700 .95rem var(--f-display);margin:10px 0 0}
+.msg table{border-collapse:collapse;font-size:.85rem;margin-top:8px}
+.msg .tw{overflow-x:auto;max-width:100%}
+.msg td,.msg th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.msg code{font:500 .85em var(--f-mono);background:var(--sol-soft);padding:0 .3em;border-radius:3px}
+.example-note{align-self:center;font:500 .85rem var(--f-body);color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 .83rem var(--f-body);cursor:pointer;text-align:left}
+.compose{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-end}
+.compose textarea{flex:1;min-width:0;resize:vertical;min-height:46px;max-height:180px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 .95rem var(--f-body);background:var(--bg);color:var(--ink)}
+.compose button{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:12px 18px;font:600 .9rem var(--f-body);cursor:pointer}
+.compose button[disabled]{opacity:.5;cursor:default}
+.status{font:500 .8rem var(--f-mono);color:var(--muted);padding:0 16px 10px;min-height:1.2em}
+.demo .hint{margin-top:14px;font-size:.88rem;color:color-mix(in srgb,var(--horno-ink) 75%,transparent)}
+
+/* BENEFICIOS */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}
+.cols h3{margin-bottom:12px}
+.cols ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.close{background:var(--sol-soft)}
+.team{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:.95rem}
+
+@media (max-width:860px){
+  .hero .wrap,.agents,.skill,.cols{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .stat{grid-template-columns:1fr}
+  .sun{max-width:260px}
+}
+@media (max-width:480px){.flow{grid-template-columns:1fr} section{padding-block:52px} .msg{max-width:100%}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+/* MOVIMIENTO (GSAP + Lenis; efectos al estilo React Bits) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sol);transform-origin:0 50%;transform:scaleX(0);z-index:50;pointer-events:none}
+.band{background:var(--sol);color:#1b1404;overflow:hidden}
+.band-track{display:flex;width:max-content;white-space:nowrap;padding-block:16px;font:800 clamp(1.1rem,2.4vw,1.6rem)/1 var(--f-display);letter-spacing:-.01em}
+.band-track span{display:inline-flex;align-items:center;gap:10px;padding-right:34px}
+.band-track span::after{content:"";width:10px;height:10px;border-radius:50%;background:#1b1404;margin-left:24px;opacity:.55}
+.band-track i{font:600 .62em var(--f-mono);font-style:normal;border:1.5px solid currentColor;border-radius:5px;padding:3px 6px;opacity:.75}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w.v{overflow:visible}
+.wi{display:inline-block}
+.topbar{position:sticky;top:0;z-index:40;background:var(--horno);color:var(--horno-ink);border-bottom:1px solid color-mix(in srgb,var(--horno-ink) 14%,transparent)}
+.topbar .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.05rem var(--f-display);text-decoration:none}
+.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--sol)}
+.brand small{font:600 .75rem var(--f-body);border:1px solid color-mix(in srgb,var(--horno-ink) 35%,transparent);border-radius:4px;padding:1px 6px;opacity:.85}
+.topbar .links{display:flex;gap:22px;margin-left:auto;font:500 .93rem var(--f-body)}
+.topbar .links a{text-decoration:none;opacity:.8}
+.topbar .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.btn.sm{padding:8px 16px;font-size:.88rem}
+html{scroll-padding-top:64px}
+@media (max-width:760px){.topbar .links{display:none}.topbar .btn.sm{margin-left:auto}}
+.spot{position:relative;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--sol) 20%,transparent),transparent 65%);opacity:0;transition:opacity .35s;z-index:-1;pointer-events:none}
+.spot:hover::before{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+<nav class="topbar" aria-label="Secciones">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>El Sol Tucumano <small>SGC</small></a>
+    <div class="links"><a href="#problema">Problema</a><a href="#agentes">Agentes</a><a href="#como">Cómo funcionan</a><a href="#valor">Alcance</a></div>
+    <a class="btn primary sm" href="#demo">Probar la demo</a>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">TFI Gestión de la Calidad · UTN FRT · ISO 9001:2015</p>
+      <h1>El SGC de la panadería, <em>con dos agentes</em> que lo hacen andar</h1>
+      <p class="lead">Diseñamos el Sistema de Gestión de la Calidad de la Panadería «El Sol Tucumano». Ahora le sumamos dos agentes de inteligencia artificial: uno que gestiona los puntos del sistema y otro que ayuda en auditorías, no conformidades y acciones correctivas.</p>
+      <div class="meta"><span>14 procesos</span><span>12 riesgos</span><span>6 objetivos</span><span>20 registros</span></div>
+      <div class="btns">
+        <a class="btn primary" href="#demo">Probar los agentes</a>
+        <a class="btn ghost" href="#agentes">Ver cómo funcionan</a>
+      </div>
+    </div>
+    <div class="sun" aria-hidden="true">
+      <canvas id="sunCanvas" width="680" height="680"></canvas>
+      <div class="ticket">
+        <b>Tablero R-PE-08 · Oct</b>
+        <div class="row"><span>FI-01 Entregas</span><span>91 %</span></div>
+        <div class="row"><span>FI-02 Reclamos</span><span>1,8</span></div>
+        <div class="row"><span>FI-04 Merma</span><span>6,2 %</span></div>
+        <div class="row"><span>FI-05 Faltantes</span><span>0</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main>
+  <section id="problema">
+    <div class="wrap">
+      <div class="narrow">
+        <p class="eyebrow">El punto de partida</p>
+        <h2>Un SGC en papel no se sostiene solo</h2>
+        <p style="margin-top:16px">«El Sol Tucumano» tiene más de 40 años, unos 20 empleados y reparto propio a almacenes, despensas y rotiserías. El TFI le dio política, objetivos, fichas, registros y un programa de auditorías. El riesgo es que, con el trabajo diario del horno y el reparto, nadie tenga tiempo de completar el tablero, analizar una no conformidad o preparar la próxima auditoría.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">8 de 12</div><p>riesgos de la matriz tienen nivel alto, y seis vienen de la falta de registros.</p></div>
+        <div class="stat"><div class="n">4</div><p>auditorías internas al año en el programa: abril, junio, agosto y octubre.</p></div>
+        <div class="stat"><div class="n">2 mediciones</div><p>seguidas fuera de meta obligan a abrir una acción correctiva.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agentes">
+    <div class="wrap">
+      <p class="eyebrow">La propuesta</p>
+      <h2>Dos agentes, uno para cada mitad del ciclo PHVA</h2>
+      <div class="agents">
+        <article class="agent g">
+          <span class="tag">Agente Gestor del SGC</span>
+          <h3>Mantiene el sistema al día</h3>
+          <p>Acompaña al gerente y al responsable de calidad en la gestión diaria de los puntos del sistema.</p>
+          <ul>
+            <li>Interpreta los indicadores <span class="code">FI-01</span> a <span class="code">FI-06</span> con su semáforo y dice qué hacer.</li>
+            <li>Revisa y actualiza la matriz de riesgos y oportunidades.</li>
+            <li>Arma la planificación de un objetivo: qué, recursos, quién, cuándo y cómo se evalúa.</li>
+            <li>Prepara la encuesta de satisfacción, el plan de capacitación y la evaluación de proveedores.</li>
+            <li>Reúne las entradas de la revisión por la dirección (9.3.2).</li>
+          </ul>
+          <div class="phva"><span class="pill on">P Planificar</span><span class="pill on">H Hacer</span><span class="pill">V Verificar</span><span class="pill">A Actuar</span></div>
+        </article>
+        <article class="agent a">
+          <span class="tag">Agente Auditor y de Mejora</span>
+          <h3>Encuentra el problema y su causa</h3>
+          <p>Ayuda a planificar las auditorías internas y a tratar cada desvío hasta verificar que no se repita.</p>
+          <ul>
+            <li>Arma el plan de auditoría <span class="code">R-PE-01</span> y la lista de verificación <span class="code">R-PE-02</span>.</li>
+            <li>Clasifica cada hallazgo en NC, OBS u OPM y lo redacta con criterio, condición, causa, consecuencia y recomendación.</li>
+            <li>Guía el análisis de causa raíz con 5 porqués o Ishikawa (6M).</li>
+            <li>Completa el registro de no conformidad <span class="code">R-PE-07</span> y el seguimiento <span class="code">R-PE-09</span>.</li>
+            <li>No cierra nada sin verificar la eficacia de la acción.</li>
+          </ul>
+          <div class="phva"><span class="pill">P Planificar</span><span class="pill">H Hacer</span><span class="pill on">V Verificar</span><span class="pill on">A Actuar</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <p class="eyebrow">Cómo funcionan</p>
+      <h2>Un modelo de lenguaje con una skill del SGC</h2>
+      <p class="narrow" style="margin-top:16px">Cada agente es un modelo de IA (Gemini, de Google) que trabaja con una <b>skill</b>: un archivo de instrucciones con el conocimiento del SGC de la panadería, las reglas de la norma y los formatos de los registros. Así responde con los códigos y criterios del TFI, y no con consejos genéricos. El gestor lee las partes del TFI de contexto, riesgos, objetivos, satisfacción, personal, capacitación, proveedores y revisión por la dirección; el auditor lee el procedimiento del proceso elegido, las fichas, el control de producto no conforme, el programa y la lista de verificación de auditoría, los ejemplos de acciones correctivas y los requisitos de la norma.</p>
+      <div class="flow">
+        <div class="step"><span class="k">1 · Entrada</span><h4>El usuario pregunta</h4><p>Un dato del tablero, un reclamo o un hallazgo de auditoría.</p></div>
+        <div class="step"><span class="k">2 · Contexto</span><h4>Lee la skill</h4><p>Procesos, riesgos, objetivos, registros y reglas del SGC.</p></div>
+        <div class="step"><span class="k">3 · Norma</span><h4>Ubica el inciso</h4><p>Relaciona el caso con el punto de la ISO 9001 que aplica.</p></div>
+        <div class="step"><span class="k">4 · Salida</span><h4>Propone y registra</h4><p>Acción con responsable, plazo y el registro a completar.</p></div>
+        <div class="step"><span class="k">5 · Control</span><h4>Decide una persona</h4><p>El gerente aprueba; el agente no firma ni cierra nada solo.</p></div>
+      </div>
+      <div class="skill">
+        <pre data-lenis-prevent aria-label="Estructura de la skill del agente auditor">auditor-sgc-sol-tucumano/
+└── SKILL.md
+    ├── Rol: auditor interno y de mejora
+    ├── Contexto: procesos PE/PC/PS, riesgos R1–R12
+    ├── Programa anual de auditorías (4 por año)
+    ├── Clasificación: NC · OBS · OPM
+    ├── Hallazgo: criterio → condición → causa
+    │             → consecuencia → recomendación
+    ├── Causa raíz: 5 porqués · Ishikawa 6M
+    ├── Formatos: R-PE-01 · R-PE-02 · R-PE-07 · R-PE-09
+    └── Reglas: evidencia, independencia,
+                verificar eficacia antes de cerrar</pre>
+        <div class="notes">
+          <div><b>Una skill por agente.</b> El gestor y el auditor tienen instrucciones distintas, igual que en la empresa son roles distintos.</div>
+          <div><b>Independencia.</b> El auditor recuerda que nadie audita su propio trabajo (ISO 19011), como pide el inciso 9.2.</div>
+          <div><b>Evidencia antes que opinión.</b> Si falta un dato, el agente lo pide en vez de inventarlo.</div>
+          <div><b>Trazabilidad.</b> Todo lo que propone termina en un registro con código, para que quede evidencia del SGC.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="demo">
+    <div class="wrap">
+      <p class="eyebrow">Demo en vivo</p>
+      <h2>Probá los agentes</h2>
+      <div class="tabs" role="tablist" aria-label="Elegir agente">
+        <button class="tab" role="tab" id="tab-gestor" aria-selected="true" aria-controls="chat">Agente Gestor del SGC</button>
+        <button class="tab" role="tab" id="tab-auditor" aria-selected="false" aria-controls="chat">Agente Auditor y de Mejora</button>
+      </div>
+      <div class="chat" id="chat" role="tabpanel">
+        <div class="chat-head">
+          <div class="who" id="who">Agente Gestor del SGC<small>skill: gestor-sgc-sol-tucumano</small></div>
+          <button id="reset" type="button">Nueva conversación</button>
+        </div>
+        <div class="log" id="log" aria-live="polite" data-lenis-prevent></div>
+        <div>
+          <div class="chips" id="chips"></div>
+          <div class="status" id="status"></div>
+          <form class="compose" id="form">
+            
+            <textarea id="q" rows="2" aria-label="Mensaje para el agente" placeholder="Escribí una situación de la panadería…"></textarea>
+            <button id="send" type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+      <p class="hint">Las respuestas las genera en el momento un modelo de IA (Gemini). Es una demo con el plan gratuito: si aparece un aviso de límite, esperá un minuto y volvé a enviar.</p>
+    </div>
+  </section>
+
+  <section id="valor">
+    <div class="wrap">
+      <p class="eyebrow">Qué aporta y qué no</p>
+      <h2>Una ayuda para el SGC, no un reemplazo de las personas</h2>
+      <div class="cols">
+        <div>
+          <h3>Beneficios</h3>
+          <ul>
+            <li>Los registros se completan a tiempo y con el mismo formato.</li>
+            <li>Cada desvío se analiza hasta la causa raíz, no solo se corrige.</li>
+            <li>La revisión por la dirección llega con los datos ordenados.</li>
+            <li>Baja la dependencia del gerente, uno de los riesgos altos (R3).</li>
+            <li>Ayuda a preparar la certificación y la postulación al programa del IDEP.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Límites y controles</h3>
+          <ul>
+            <li>El agente sugiere; aprueba y firma el responsable del proceso.</li>
+            <li>No reemplaza al auditor: la auditoría necesita evidencia vista en el lugar.</li>
+            <li>Solo trabaja con los datos que se le dan; si faltan, los pide.</li>
+            <li>Sus respuestas se revisan en la revisión por la dirección, como cualquier otra entrada.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap narrow">
+      <p class="eyebrow">Cierre</p>
+      <h2>La calidad sale del horno todos los días</h2>
+      <p style="margin-top:16px">El SGC ordena qué hay que hacer. Los agentes ayudan a que se haga: medir, registrar, auditar y mejorar sin depender de que alguien se acuerde.</p>
+      <div class="team"><span>Rallé, Felicitas</span><span>Recalde, Tomás</span><span>Roldan, Lucas</span><span>Salas Vallejo, Facundo</span><span>Santillan Giuliano, Fabrizio</span></div>
+      <p style="margin-top:10px;color:var(--muted);font-size:.9rem">Docentes: Ing. Diana Solórzano · Lic. Juan Torres</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- Sol del hero ---------- */
+(function(){
+  const c=document.getElementById('sunCanvas'); if(!c) return;
+  const x=c.getContext('2d'); const W=c.width, H=c.height, cx=W/2, cy=H/2;
+  const sol=getComputedStyle(document.documentElement).getPropertyValue('--sol').trim()||'#e39b16';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(t){
+    x.clearRect(0,0,W,H);
+    const rays=24;
+    for(let i=0;i<rays;i++){
+      const a=i/rays*Math.PI*2 + (reduce?0:t/12000);
+      const len= i%2? 300:330;
+      x.strokeStyle=sol; x.globalAlpha= i%2? .35:.7; x.lineWidth= i%2? 6:10; x.lineCap='round';
+      x.beginPath(); x.moveTo(cx+Math.cos(a)*200, cy+Math.sin(a)*200); x.lineTo(cx+Math.cos(a)*len, cy+Math.sin(a)*len); x.stroke();
+    }
+    x.globalAlpha=1; x.fillStyle=sol; x.beginPath(); x.arc(cx,cy,180,0,Math.PI*2); x.fill();
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  draw(0);
+})();
+
+
+const AGENTS = {
+gestor:{name:'Agente Gestor del SGC', skill:'gestor-sgc-sol-tucumano', ph:'Ej.: FI-04 dio 6,2 % en octubre, ¿qué hacemos?',
+  chips:['FI-01 dio 91 % en octubre. ¿Qué hacemos?','Armá la planificación del objetivo OC-4 (merma) con el 6.2.2','¿Qué entradas preparo para la revisión por la dirección?','Un proveedor de harina se atrasó dos veces este mes. ¿Qué riesgo es y qué hago?'],
+  example:[{role:'user',content:'FI-01 dio 91 % en octubre. ¿Qué hacemos?'},{role:'assistant',content:`**91 % cae en zona amarilla** (90 a 94,9 %): no se cumple la meta de OC-1 (≥ 95 %), pero todavía no corresponde abrir una acción correctiva.
+
+**Qué dice la regla del SGC:** se abre acción correctiva si la meta no se alcanza dos mediciones seguidas o si el indicador queda en rojo (< 90 %). Así que noviembre es la medición que decide.
+
+**Qué hacer ahora (ISO 9001, 9.1.3 Análisis y evaluación):**
+- Revisar en R-PC-02 qué pedidos salieron incompletos o tarde, y si se repite un recorrido, un cliente o un producto.
+- Cruzar con R-PE-04: ¿hubo reclamos por entregas?
+- Ver si el problema viene del riesgo **R7** (entregas tardías o incompletas) o de **R1** (errores en la toma del pedido).
+
+**Próximo paso:** el gerente analiza R-PC-02 y R-PE-04 antes del 10 de noviembre y anota la causa probable en el tablero R-PE-08. Si en noviembre FI-01 vuelve a quedar bajo 95 %, se abre una NC en R-PE-07 con el Agente Auditor.`}]},
+auditor:{name:'Agente Auditor y de Mejora', skill:'auditor-sgc-sol-tucumano', ph:'Ej.: en la auditoría de junio faltaban firmas en 3 remitos…',
+  chips:['En la auditoría de junio encontramos 3 de 20 remitos sin la firma del cliente','Armá la lista de verificación para la auditoría de agosto (producción)','Hacé el Ishikawa de lotes de pan francés con cocción despareja','¿Cómo verifico la eficacia de la acción correctiva N.° 001?'],
+  example:[{role:'user',content:'En la auditoría de junio encontramos 3 de 20 remitos sin la firma del cliente.'},{role:'assistant',content:`**Clasificación: NC (no conformidad).** Son 3 de 20 remitos (15 % de la muestra) en distintos días: es un incumplimiento que se repite, no un descuido aislado.
+
+**Hallazgo**
+- **Criterio:** PR-PC-01, actividad 10 (hacer firmar el remito) y ISO 9001, 8.6 (conservar evidencia de la liberación).
+- **Condición:** 3 remitos R-PC-03 de junio sin firma, en una muestra de 20.
+- **Causa probable:** a confirmar con 5 porqués. Hipótesis: entregas sin el cliente presente, repartidor apurado por el recorrido, falta de control de los remitos al volver.
+- **Consecuencia:** sin firma no hay prueba de entrega ante un reclamo (riesgo R7) y se debilita el cobro.
+- **Recomendación:** definir qué hacer si el cliente no está y controlar los remitos al regreso del reparto.
+
+**Corrección:** pedir la conformidad de esas 3 entregas por teléfono y dejarla anotada.
+**Acción correctiva:** el encargado de fábrica revisa los remitos al regreso (control en R-PC-02); capacitar a los repartidores. Responsable: gerente. Plazo: 30 días.
+**Verificación de eficacia:** a los 60 días, muestra de 20 remitos sin faltantes de firma.
+
+**Próximo paso:** abrir R-PE-07 y cargarlo en el seguimiento R-PE-09. Ojo: el encargado de fábrica auditó junio y también controla la carga; para la verificación conviene otro auditor.`}]}
+};
+
+/* ---------- Render ---------- */
+const $=s=>document.querySelector(s);
+const logEl=$('#log'), chipsEl=$('#chips'), statusEl=$('#status'), q=$('#q'), sendBtn=$('#send');
+let current='gestor';
+const turns={gestor:[],auditor:[]};
+let ctl=null, sampleState='on';
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');}
+function md(src){
+  const lines=src.replace(/\r/g,'').split('\n'); let html='', list=null, table=null;
+  const closeList=()=>{if(list){html+=`</${list}>`;list=null;}};
+  const closeTable=()=>{if(table){html+='<div class="tw"><table>'+table.map((r,i)=>'<tr>'+r.map(c=>i===0?`<th>${inline(c)}</th>`:`<td>${inline(c)}</td>`).join('')+'</tr>').join('')+'</table></div>';table=null;}};
+  for(const raw of lines){
+    const l=raw.trim();
+    if(/^\|.*\|$/.test(l)){closeList(); if(/^\|[\s:|-]+\|$/.test(l)) continue; (table=table||[]).push(l.slice(1,-1).split('|').map(c=>c.trim())); continue;}
+    closeTable();
+    if(!l){closeList();continue;}
+    let m;
+    if((m=l.match(/^#{1,4}\s+(.*)/))){closeList();html+=`<h5>${inline(m[1])}</h5>`;continue;}
+    if((m=l.match(/^[-*•]\s+(.*)/))){if(list!=='ul'){closeList();html+='<ul>';list='ul';}html+=`<li>${inline(m[1])}</li>`;continue;}
+    if((m=l.match(/^\d+[.)]\s+(.*)/))){if(list!=='ol'){closeList();html+='<ol>';list='ol';}html+=`<li>${inline(m[1])}</li>`;continue;}
+    closeList(); html+=`<p>${inline(l)}</p>`;
+  }
+  closeList(); closeTable(); return html;
+}
+function bubble(role,content,label){
+  const d=document.createElement('div'); d.className='msg '+(role==='user'?'u':'b');
+  const lb=document.createElement('div'); lb.className='lbl'; lb.textContent=label|| (role==='user'?'Vos':AGENTS[current].name);
+  const body=document.createElement('div'); body.innerHTML=role==='user'?`<p>${inline(content)}</p>`:md(content);
+  d.append(lb,body); logEl.append(d); logEl.scrollTop=logEl.scrollHeight; return body;
+}
+function render(){
+  const a=AGENTS[current];
+  $('#who').innerHTML=`${esc(a.name)}<small>skill: ${esc(a.skill)}</small>`;
+  q.placeholder=a.ph; logEl.innerHTML=''; chipsEl.innerHTML='';
+  if(!turns[current].length){
+    const n=document.createElement('div'); n.className='example-note'; n.textContent='Ejemplo de conversación · escribí tu caso o elegí uno de abajo'; logEl.append(n);
+    a.example.forEach(t=>bubble(t.role,t.content, t.role==='user'?'Ejemplo · usuario':'Ejemplo · '+a.name));
+  } else turns[current].forEach(t=>bubble(t.role,t.content));
+  a.chips.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.onclick=()=>{q.value=c;send();};chipsEl.append(b);});
+  updateControls();
+}
+function updateControls(){
+  const busy=!!ctl;
+  sendBtn.disabled = busy || sampleState==='off';
+  sendBtn.textContent = busy?'Detener':'Enviar'; if(busy) sendBtn.disabled=false;
+  if(sampleState==='off'){statusEl.textContent='La demo en vivo no está disponible en esta vista. Arriba queda un ejemplo de cada agente.'; chipsEl.querySelectorAll('button').forEach(b=>b.disabled=true);}
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  if(ctl) ctl.abort();
+  current=t.id==='tab-gestor'?'gestor':'auditor';
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));
+  statusEl.textContent=''; render();
+}));
+$('#reset').onclick=()=>{if(ctl) ctl.abort(); turns[current]=[]; statusEl.textContent=''; render();};
+$('#form').addEventListener('submit',e=>{e.preventDefault(); if(ctl){ctl.abort();return;} send();});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault(); if(!ctl) send();}});
+
+const ERR={limite:'Se alcanzó el límite gratuito de Gemini. Esperá un minuto y volvé a enviar.',sin_clave:'El sitio todavía no tiene cargada la clave de Gemini.',clave:'La clave de Gemini no es válida. Revisá la configuración en Netlify.'};
+
+// Lee el stream SSE que reenvía la función de Netlify y va mostrando la respuesta.
+async function preguntar(agent, history, signal, onText){
+  const r=await fetch('/api/agente',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({agente:agent,historial:history}),signal});
+  if(!r.ok){let d={};try{d=await r.json();}catch{} const e=new Error(d.message||'error');e.code=d.error||'red';e.msg=d.message;throw e;}
+  const reader=r.body.getReader(), dec=new TextDecoder(); let buf='', text='', finish='';
+  for(;;){
+    const {value,done}=await reader.read(); if(done) break;
+    buf+=dec.decode(value,{stream:true});
+    let i; while((i=buf.indexOf('\n'))>=0){
+      const line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+      if(!line.startsWith('data:')) continue;
+      try{const j=JSON.parse(line.slice(5));const c=(j.candidates||[])[0]||{};
+        (c.content&&c.content.parts||[]).forEach(p=>{if(p.text) text+=p.text;});
+        if(c.finishReason) finish=c.finishReason; onText(text);}catch{}
+    }
+  }
+  return {text, truncated: finish==='MAX_TOKENS'};
+}
+
+async function send(){
+  const text=q.value.trim(); if(!text||ctl) return;
+  const agent=current, list=turns[agent];
+  if(!list.length) logEl.innerHTML='';
+  list.push({role:'user',content:text}); bubble('user',text); q.value='';
+  const out=bubble('assistant','Pensando…'); out.innerHTML='<p>Pensando…</p>';
+  ctl=new AbortController(); updateControls(); statusEl.textContent='';
+  const history=list.slice(-10);
+  let parcial='';
+  try{
+    const {text:ans,truncated}=await preguntar(agent,history,ctl.signal,(t)=>{parcial=t; out.innerHTML=md(t); logEl.scrollTop=logEl.scrollHeight;});
+    if(!ans.trim()) throw Object.assign(new Error('vacia'),{code:'vacia'});
+    list.push({role:'assistant',content:ans});
+    if(truncated) statusEl.textContent='La respuesta se cortó. Pedile que siga o que resuma.';
+  }catch(e){
+    const cancelado=e&&e.name==='AbortError';
+    if(parcial.trim()){list.push({role:'assistant',content:parcial});}
+    else {out.parentElement.remove(); list.pop();}
+    if(!cancelado) statusEl.textContent=(e&&ERR[e.code])||(e&&e.msg)||'Se cortó la conexión. Volvé a enviar el mensaje.';
+  }finally{ctl=null; updateControls(); q.focus();}
+}
+
+render();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ---------- Movimiento: GSAP + ScrollTrigger + Lenis, con efectos al estilo React Bits en JS puro ---------- */
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine=matchMedia('(pointer: fine)').matches;
+
+  if(reduce || !window.gsap) return;
+  const ST=window.ScrollTrigger; if(ST) gsap.registerPlugin(ST);
+
+  /* Lenis: scroll suave, sincronizado con GSAP */
+  let lenis=null;
+  if(window.Lenis){
+    try{
+      lenis=new Lenis({lerp:.09,smoothWheel:true});
+      if(ST) lenis.on('scroll',ST.update);
+      gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+        const t=document.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); lenis.scrollTo(t,{duration:1.1,offset:-64});
+      }));
+    }catch(e){ lenis=null; }
+  }
+
+  /* Split text: separa en palabras sin perder <em> */
+  function split(el,visible){
+    const walk=n=>[...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){
+        const f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(p=>{
+          if(!p) return; if(/^\s+$/.test(p)){f.append(p);return;}
+          const w=document.createElement('span'); w.className='w'+(visible?' v':'');
+          const i=document.createElement('span'); i.className='wi'; i.textContent=p; w.append(i); f.append(w);
+        });
+        c.replaceWith(f);
+      } else if(c.nodeType===1) walk(c);
+    });
+    walk(el); return el.querySelectorAll('.wi');
+  }
+
+  /* Hero: entrada simple */
+  gsap.timeline({defaults:{ease:'power3.out'}})
+    .from('.hero .eyebrow,.hero h1,.hero .lead,.hero .meta,.hero .btns',{y:16,autoAlpha:0,duration:.7,stagger:.07})
+    .from('.sun',{autoAlpha:0,scale:.9,duration:.9},'-=.6');
+
+  /* Cinta de códigos del SGC: su velocidad y sentido siguen al scroll (Scroll Velocity) */
+  const track=document.querySelector('.band-track');
+  if(track){
+    const loop=gsap.to(track,{xPercent:-50,duration:32,ease:'none',repeat:-1});
+    loop.totalTime(loop.duration()*200);
+    if(lenis){ lenis.on('scroll',e=>{ const v=e.velocity||0; if(!v) return; gsap.to(loop,{timeScale:(v>0?1:-1)*(1+Math.min(Math.abs(v)/3,5)),duration:.25,overwrite:true}); gsap.to(loop,{timeScale:v>0?1:-1,duration:1.2,delay:.3}); }); }
+  }
+
+  /* Si la página no scrollea sola (visor que la muestra entera), no se esconde nada esperando el scroll */
+  if(!ST || document.documentElement.scrollHeight - innerHeight < 200) return;
+
+  /* Barra de progreso de lectura */
+  gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+
+  /* Entrada suave de bloques al bajar */
+  const blocks='main h2,.stat,.agent,.step,.skill pre,.skill .notes>div,.cols>div,.tabs,.chat';
+  gsap.set(blocks,{autoAlpha:0,y:30});
+  ST.batch(blocks,{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,duration:.6,stagger:.06,ease:'power3.out',overwrite:true})});
+
+  /* Count up en los números del problema */
+  document.querySelectorAll('.stat .n').forEach(n=>{
+    const m=n.textContent.match(/^(\d+)(.*)$/); if(!m) return;
+    const end=+m[1], rest=m[2], o={v:0}; n.textContent='0'+rest;
+    gsap.to(o,{v:end,duration:1.5,ease:'power2.out',scrollTrigger:{trigger:n,start:'top 88%'},onUpdate:()=>{n.textContent=Math.round(o.v)+rest;}});
+  });
+
+  /* Mensajes del chat que aparecen suaves */
+  const log=document.getElementById('log');
+  if(log) new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.classList.contains('msg')) gsap.from(n,{y:12,autoAlpha:0,duration:.45,ease:'power2.out'}); }))).observe(log,{childList:true});
+})();
+</script>
+
+</body>
+</html>

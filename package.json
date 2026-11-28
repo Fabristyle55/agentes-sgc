@@ -1,0 +1,7 @@
+{
+  "name": "agentes-sgc-el-sol-tucumano",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agentes del SGC ISO 9001 de la Panadería El Sol Tucumano (TFI Gestión de la Calidad, UTN FRT)"
+}
