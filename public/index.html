@@ -2,333 +2,675 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Dos agentes de IA para el SGC ISO 9001 de la Panadería El Sol Tucumano (TFI Gestión de la Calidad, UTN FRT).">
-<title>Agentes SGC El Sol Tucumano</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Sol Tucumano · Agentes del SGC</title>
+<meta name="description" content="Dos agentes de IA para el Sistema de Gestión de la Calidad ISO 9001:2015 de la Panadería El Sol Tucumano. TFI Gestión de la Calidad · UTN FRT.">
+<meta name="theme-color" content="#0C3D22">
+<link rel="icon" href="/marca/sol-64.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap">
+<script>try { var t = localStorage.getItem('tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <style>
-/* Layout: una columna editorial angosta para leer, que se abre a bandas de ancho completo en los agentes y la demo */
+/* =========================================================================
+   El Sol Siciliano · Presentación del proyecto
+   Colores del logo (verde, blanco y rojo italianos, sol amarillo).
+   Movimiento: sol que gira con panes en órbita, harina flotando, texto que
+   aparece palabra por palabra, cintas en movimiento, tablero "en vivo",
+   recorrido del pedido que avanza con el scroll y tarjetas con luz que sigue
+   al mouse. Todo se apaga con "reducir movimiento".
+   ========================================================================= */
 :root{
-  --bg:#f7f6f4; --surface:#ffffff; --ink:#24211e; --muted:#635d57; --line:#e6e2dc;
-  --horno:#26221f; --horno-ink:#f5f2ee; --sol:#b84a22; --sol-soft:#f6e4db; --on-sol:#ffffff;
-  --gestor:#2f7a4b; --gestor-soft:#e2f2e7; --auditor:#7b3359; --auditor-soft:#f4e3ec;
-  --ok:#1f7a4d; --warn:#b07a00; --bad:#b42318;
-  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
-  --f-mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --r:10px;
+  --verde:#167B41; --verde-2:#1F9A54; --verde-hover:#12683A; --verde-deep:#0C3D22; --verde-soft:#E4F1E8;
+  --rojo:#CD211D; --rojo-soft:#FBE7E5; --sol:#F5CD13; --sol-2:#FFB020; --sol-deep:#B98F06; --sol-soft:#FDF5D2;
+  --pan:#E2A54A; --pan-2:#C47F2C; --pan-3:#F3CF8E;
+  --bg:#F7F6F1; --surface:#FFFFFF; --surface-2:#FAFAF7; --ink:#14201A; --muted:#5F6A64; --line:#E4E5DE;
+  --header:rgba(247,246,241,.72);
+  --shadow:0 2px 4px rgba(20,40,28,.04),0 24px 48px -16px rgba(20,40,28,.22);
+  --tricolor:linear-gradient(90deg,var(--verde) 0 33.3%,#FFFFFF 33.3% 66.6%,var(--rojo) 66.6% 100%);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --f-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#151312; --surface:#1e1b19; --ink:#ece8e3; --muted:#a59e96; --line:#34302c;
-  --horno:#1b1816; --horno-ink:#f1ede8; --sol:#e07a52; --sol-soft:#3a2219; --on-sol:#1a0f0a;
-  --gestor:#6cc08f; --gestor-soft:#17301f; --auditor:#d58ab0; --auditor-soft:#36192a;
-  --ok:#69c27a; --warn:#e3b54c; --bad:#ef7b6d; color-scheme:dark}}
+  --verde:#3FB872; --verde-2:#5BD08C; --verde-hover:#52C784; --verde-deep:#0A2416; --verde-soft:#14291C; --rojo:#F0544F; --rojo-soft:#3A1B1A;
+  --sol:#F7D74A; --sol-deep:#F2C94C; --sol-soft:#3A3215;
+  --bg:#0A100C; --surface:#111914; --surface-2:#0E1511; --ink:#ECF2EC; --muted:#98A59D; --line:#1F2A23; --header:rgba(10,16,12,.7);
+  --shadow:0 24px 48px -16px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#151312; --surface:#1e1b19; --ink:#ece8e3; --muted:#a59e96; --line:#34302c;
-  --horno:#1b1816; --horno-ink:#f1ede8; --sol:#e07a52; --sol-soft:#3a2219; --on-sol:#1a0f0a;
-  --gestor:#6cc08f; --gestor-soft:#17301f; --auditor:#d58ab0; --auditor-soft:#36192a;
-  --ok:#69c27a; --warn:#e3b54c; --bad:#ef7b6d; color-scheme:dark}
+  --verde:#3FB872; --verde-2:#5BD08C; --verde-hover:#52C784; --verde-deep:#0A2416; --verde-soft:#14291C; --rojo:#F0544F; --rojo-soft:#3A1B1A;
+  --sol:#F7D74A; --sol-deep:#F2C94C; --sol-soft:#3A3215;
+  --bg:#0A100C; --surface:#111914; --surface-2:#0E1511; --ink:#ECF2EC; --muted:#98A59D; --line:#1F2A23; --header:rgba(10,16,12,.7);
+  --shadow:0 24px 48px -16px rgba(0,0,0,.7); color-scheme:dark}
+
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.narrow{max-width:720px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
-h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-.01em}
-h3{font-size:1.25rem;font-weight:700}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;margin:0;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0}
-.eyebrow{font:700 1rem/1.2 var(--f-display);color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sol);flex:none}
-.code{font-family:var(--f-mono);font-size:.86em;background:var(--sol-soft);padding:.05em .35em;border-radius:4px;white-space:nowrap}
-section{padding-block:72px}
-section+section{border-top:1px solid var(--line)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::selection{background:var(--sol);color:#14201A}
 
-/* HERO */
-.hero{background:var(--horno);color:var(--horno-ink);padding-block:56px 64px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
-.hero .eyebrow{color:color-mix(in srgb,var(--horno-ink) 70%,transparent)}
-.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.02em;margin-top:14px}
-.hero h1 em{font-style:normal;color:var(--sol)}
-.hero .lead{font-size:1.12rem;margin-top:18px;max-width:34em;color:color-mix(in srgb,var(--horno-ink) 88%,transparent)}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font:600 .92rem var(--f-body);color:color-mix(in srgb,var(--horno-ink) 75%,transparent)}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font:600 .95rem var(--f-body);text-decoration:none;border:1.5px solid transparent;cursor:pointer}
-.btn.primary{background:var(--sol);color:var(--on-sol)}
-.btn.ghost{border-color:color-mix(in srgb,var(--horno-ink) 40%,transparent);color:var(--horno-ink);background:transparent}
-.sun{position:relative;aspect-ratio:1;max-width:340px;width:100%;justify-self:center}
-.sun canvas{width:100%;height:100%;display:block}
-.ticket{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffdf4;color:#1b2a2c;border-radius:8px;padding:14px 16px;font:500 .78rem/1.6 var(--f-mono);width:min(78%,230px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.ticket b{display:block;font-family:var(--f-display);font-size:.95rem;margin-bottom:6px}
-.ticket .row{display:flex;justify-content:space-between;gap:8px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes wordUp{from{opacity:0;transform:translateY(60%) rotate(4deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes grad{to{background-position:200% center}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes marqueeR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes shine{from{left:-60%}to{left:130%}}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--verde) 50%,transparent)}60%{box-shadow:0 0 0 10px transparent}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes ring{0%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}20%{transform:rotate(-14deg)}30%{transform:rotate(10deg)}40%{transform:rotate(-6deg)}50%{transform:rotate(0)}}
+@keyframes drive{0%{transform:translateX(-30%)}100%{transform:translateX(330%)}}
+@keyframes road{to{background-position:-40px 0}}
+@keyframes barUp{from{transform:scaleY(.08)}}
+@keyframes toastIn{0%{opacity:0;transform:translateY(16px) scale(.96)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(-10px);background:var(--sol-soft)}to{opacity:1;transform:none}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes travel{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes travelV{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes cloudUp{0%,100%{transform:translateY(4px);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
+@keyframes stamp{0%,60%{transform:scale(1)}70%{transform:scale(1.18) rotate(-6deg)}80%,100%{transform:scale(1) rotate(-6deg)}}
 
-/* PROBLEMA */
-.stats{margin-top:36px;border-top:2px solid var(--ink);max-width:860px}
-.stat{display:grid;grid-template-columns:minmax(150px,18rem) 1fr;gap:6px 28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.stat .n{font:800 clamp(1.9rem,4vw,2.6rem)/1 var(--f-display)}
-.stat p{margin:0;font-size:1.08rem}
+/* ---------- Barra de progreso ---------- */
+.progreso{position:fixed;left:0;top:0;height:3px;width:100%;z-index:50;background:var(--tricolor);transform-origin:left;transform:scaleX(0);pointer-events:none}
 
-/* AGENTES */
-.agents{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
-.agent{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
-.agent .tag{font:700 .88rem var(--f-display);padding:4px 10px;border-radius:999px;align-self:flex-start}
-.agent.g .tag{background:var(--gestor-soft);color:var(--gestor)}
-.agent.a .tag{background:var(--auditor-soft);color:var(--auditor)}
-.agent h3{font-size:1.6rem}
-.agent ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
-.agent .phva{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
-.pill{font:600 .82rem var(--f-body);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
-.pill.on{color:var(--ink);border-color:var(--ink)}
+/* ---------- Botones ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 26px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--verde);background:var(--verde);color:#fff;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--verde) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .3s var(--ease),box-shadow .3s,background .3s;will-change:transform}
+:root[data-theme="dark"] .btn:not(.ghost){color:#06110A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#06110A}}
+.btn:hover{background:var(--verde-hover);box-shadow:0 18px 34px -12px color-mix(in srgb,var(--verde) 85%,transparent)}
+.btn:active{transform:scale(.96)!important}
+.btn::before{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg)}
+.btn:hover::before{animation:shine .9s var(--ease)}
+.btn.ghost{background:color-mix(in srgb,var(--surface) 60%,transparent);backdrop-filter:blur(8px);color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn .arrow{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .arrow{transform:translateX(5px)}
+.btn.sol{background:var(--sol);border-color:var(--sol);color:#14201A!important;box-shadow:0 14px 30px -12px rgba(245,205,19,.8)}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .5s var(--spring),border-color .2s}
+.icon-btn:hover{transform:rotate(30deg);border-color:var(--ink)}
+.icon-btn svg{width:18px;height:18px}
 
-/* FLUJO */
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 28px;margin-top:32px;align-items:stretch}
-.step{border-top:2px solid var(--ink);padding:14px 0 0;position:relative;min-width:0}
-.step .k{font:700 .88rem var(--f-display);color:var(--muted)}
-.step h4{font:700 1rem var(--f-display);margin:6px 0 6px}
-.step p{font-size:.88rem;color:var(--muted)}
-.skill{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.skill pre{margin:0;background:var(--horno);color:var(--horno-ink);border-radius:var(--r);padding:18px;font:400 .8rem/1.6 var(--f-mono);overflow-x:auto;white-space:pre}
-.skill .notes{display:grid;gap:14px;align-content:start}
-.skill .notes div{border-top:1px solid var(--line);padding-top:12px}
-.skill .notes b{font-family:var(--f-display)}
+/* ---------- Encabezado ---------- */
+header{position:sticky;top:0;z-index:30;transition:background .35s,box-shadow .35s,border-color .35s;border-bottom:1px solid transparent}
+header.scrolled{background:var(--header);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{width:40px;height:40px;border-radius:50%;transition:transform 1s var(--spring)}
+.logo:hover img{transform:rotate(180deg)}
+.logo b{font-family:var(--f-display);font-size:20px;font-weight:800}
+.logo b i{color:var(--rojo)}
+nav.links{position:relative;display:flex;gap:2px;margin-left:auto;padding:4px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(10px)}
+nav.links a{position:relative;z-index:1;text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:7px 14px;border-radius:99px;transition:color .25s}
+nav.links a:hover,nav.links a.on{color:var(--ink)}
+nav.links .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:var(--surface);box-shadow:0 2px 8px -2px rgba(0,0,0,.18);transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s;opacity:0}
+.head-actions{display:flex;align-items:center;gap:10px;margin-left:12px}
+.head-actions .btn{padding:10px 18px;font-size:14px;gap:0}
 
-/* DEMO */
-.demo{background:var(--horno);color:var(--horno-ink)}
-.demo .eyebrow{color:color-mix(in srgb,var(--horno-ink) 70%,transparent)}
-.tabs{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
-.tab{border:1.5px solid color-mix(in srgb,var(--horno-ink) 35%,transparent);background:transparent;color:var(--horno-ink);border-radius:999px;padding:9px 16px;font:600 .9rem var(--f-body);cursor:pointer}
-.tab[aria-selected="true"]{background:var(--horno-ink);color:var(--horno)}
-.chat{background:var(--surface);color:var(--ink);border-radius:var(--r);margin-top:16px;display:grid;grid-template-rows:auto 1fr auto;min-height:540px;overflow:hidden}
-.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.chat-head .who{font:700 1rem var(--f-display)}
-.chat-head .who small{font:500 .78rem var(--f-mono);color:var(--muted);margin-left:8px}
-.chat-head button{background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:500 .8rem var(--f-body);color:var(--muted);cursor:pointer}
-.log{padding:18px 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:560px;min-width:0}
-.msg{max-width:88%;border-radius:12px;padding:12px 14px;font-size:.95rem;min-width:0;overflow-wrap:anywhere}
-.msg.u{align-self:flex-end;background:var(--sol-soft)}
-.msg.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
-.msg .lbl{font:700 .8rem var(--f-display);color:var(--muted);margin-bottom:6px}
+/* ---------- Héroe ---------- */
+.hero{position:relative;overflow:hidden;padding-block:56px 96px;margin-top:-72px;padding-top:128px;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 0);background-size:28px 28px;mask-image:radial-gradient(ellipse 70% 60% at 50% 35%,#000 30%,transparent 75%)}
+.aura{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.aura.v{width:520px;height:520px;background:var(--verde);left:-180px;top:-60px;opacity:.28}
+.aura.r{width:420px;height:420px;background:var(--rojo);right:-140px;bottom:-160px;opacity:.18}
+.aura.s{width:380px;height:380px;background:var(--sol);right:18%;top:-140px;opacity:.3}
+canvas#harina{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--verde)}
+.eyebrow::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--tricolor);box-shadow:0 0 0 1px var(--line)}
+.chip-live{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 75%,transparent);backdrop-filter:blur(8px);font-size:13px;font-weight:600;color:var(--muted);animation:fadeUp .7s var(--ease) both}
+.chip-live b{background:var(--verde);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.chip-live .dot{width:8px;height:8px;border-radius:50%;background:var(--verde);animation:pulse 2s infinite}
+.hero h1{font-size:clamp(44px,6.4vw,84px);margin-top:22px;letter-spacing:-.025em;font-weight:900}
+.hero h1 .w{display:inline-block;opacity:0;animation:wordUp .9s var(--ease) both}
+.hero h1 .grad{font-style:italic;background:linear-gradient(90deg,var(--rojo),var(--sol-2),var(--verde-2),var(--rojo));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordUp .9s var(--ease) both,grad 6s linear infinite;padding-right:.08em}
+.hero p.lead{color:var(--muted);font-size:clamp(17px,1.5vw,19px);max-width:54ch;margin-top:24px;animation:fadeUp .8s .55s var(--ease) both}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;animation:fadeUp .8s .7s var(--ease) both}
+.hero .confian{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:13px;color:var(--muted);animation:fadeUp .8s .85s var(--ease) both}
+.avatares{display:flex}
+.avatares span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;border:2px solid var(--bg);margin-left:-10px}
+.avatares span:first-child{margin-left:0}
+
+/* Escena del sol con panes en órbita */
+.escena{position:relative;aspect-ratio:1;width:min(100%,520px);margin-inline:auto;animation:fadeUp 1s .2s var(--ease) both;perspective:900px}
+.escena .capa{position:absolute;inset:0;transition:transform .5s var(--ease);will-change:transform}
+.rayos{position:absolute;inset:4%;animation:spin 60s linear infinite}
+.rayos svg{width:100%;height:100%;overflow:visible}
+.halo{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sol) 70%,transparent),transparent 68%);animation:glow 5s ease-in-out infinite}
+.nucleo{position:absolute;inset:27%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 6px color-mix(in srgb,var(--surface) 80%,transparent),0 0 0 7px var(--line)}
+.nucleo{background:#fff}
+.nucleo img{width:100%;height:100%;object-fit:contain;padding:9%;animation:floaty 7s ease-in-out infinite}
+.orbita{position:absolute;inset:6%;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--ink) 16%,transparent);animation:spin 40s linear infinite}
+.orbita.o2{inset:-2%;border-style:dotted;animation:spinR 70s linear infinite;opacity:.7}
+.orbita .pan{position:absolute;width:21%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);animation:spinR 40s linear infinite}
+.orbita.o2 .pan{width:17%;animation:spin 70s linear infinite}
+.orbita .pan svg{width:66%;height:66%}
+.orbita .p1{top:-10%;left:39.5%}.orbita .p2{bottom:4%;left:-6%}.orbita .p3{bottom:4%;right:-6%}
+.orbita.o2 .p1{top:30%;left:-8%}.orbita.o2 .p2{top:24%;right:-7%}
+.flota{position:absolute;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px;font-weight:700;white-space:nowrap;animation:floaty 6s ease-in-out infinite;z-index:3}
+.flota small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.flota .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.flota .ic svg{width:18px;height:18px}
+.flota.a{left:-4%;top:12%;animation-delay:-1s}
+.flota.b{right:-6%;top:46%;animation-delay:-3s}
+.flota.c{left:6%;bottom:2%;animation-delay:-4.5s}
+
+/* ---------- Cinta ---------- */
+.cinta{position:relative;z-index:2;margin-block:-28px 0;transform:rotate(-2deg);background:var(--verde-deep);color:#F3F7F2;border-block:4px solid transparent;border-image:var(--tricolor) 1;overflow:hidden;padding-block:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.cinta.dos{transform:rotate(1.5deg);margin-top:-6px;background:var(--sol);color:#14201A;border:0;z-index:1}
+.cinta .pista{display:flex;width:max-content;animation:marquee 34s linear infinite}
+.cinta.dos .pista{animation:marqueeR 40s linear infinite}
+.cinta span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;font-family:var(--f-display);font-size:clamp(20px,2.4vw,28px);font-weight:800;font-style:italic;white-space:nowrap}
+.cinta span::after{content:"";width:22px;height:22px;background:url(/marca/sol-64.png) center/contain no-repeat}
+.cintas:hover .pista{animation-play-state:paused}
+
+/* ---------- Secciones ---------- */
+section.sec{padding-block:clamp(72px,9vw,120px);position:relative}
+.sec-h{max-width:680px;margin-bottom:48px}
+.sec-h.centro{margin-inline:auto;text-align:center}
+.sec-h.centro .eyebrow{justify-content:center}
+.sec-h h2{font-size:clamp(34px,4.4vw,58px);margin-top:12px;letter-spacing:-.02em}
+.sec-h h2 em{color:var(--rojo)}
+.sec-h p{color:var(--muted);margin-top:14px;font-size:18px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+
+/* ---------- Tablero en vivo ---------- */
+.demo{position:relative}
+.demo::before{content:"";position:absolute;inset:8% 6% -6%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--verde) 35%,transparent),transparent 70%);filter:blur(40px);z-index:-1}
+.ventana{border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow),0 60px 120px -40px rgba(12,61,34,.45);overflow:hidden;transform:perspective(1600px) rotateX(10deg) scale(.96);transform-origin:center top;transition:transform 1.2s var(--ease)}
+.ventana.in{transform:none}
+.ventana .barra{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.ventana .barra i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.ventana .barra i:nth-child(2){background:#FEBC2E}.ventana .barra i:nth-child(3){background:#28C840}
+.ventana .url{margin-inline:auto;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 40px}
+.app{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:420px}
+.app aside{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;background:var(--surface-2)}
+.app aside b{font-family:var(--f-display);font-size:15px;margin:0 8px 12px;display:flex;gap:8px;align-items:center}
+.app aside b img{width:24px;height:24px;border-radius:50%}
+.app aside span{padding:7px 10px;border-radius:8px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between}
+.app aside span.on{background:var(--verde-soft);color:var(--verde);font-weight:700}
+.app aside em{font-style:normal;font-size:11px;background:var(--rojo-soft);color:var(--rojo);border-radius:9px;padding:0 7px;font-weight:700}
+.app main{padding:20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.app h4{margin:0;font-size:18px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kp div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.kp small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.kp b{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dos-col{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:12px}
+.panel h5{margin:0 0 10px;font-size:12px;color:var(--muted);font-weight:600}
+.barras{display:flex;align-items:flex-end;gap:6px;height:110px}
+.barras i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(var(--verde-2),var(--verde));transform-origin:bottom;transform:scaleY(.08);transition:transform 1s var(--ease)}
+.barras i:nth-child(3n){background:linear-gradient(var(--sol),var(--sol-2))}
+.ventana.in .barras i{transform:scaleY(1)}
+.filas{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.filas div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;border:1px solid var(--line)}
+.filas div.nueva{animation:rowIn .8s var(--ease)}
+.est{font-size:10px;font-weight:700;border-radius:99px;padding:1px 8px}
+.est.p{background:var(--sol-soft);color:var(--sol-deep)}.est.c{background:var(--verde-soft);color:var(--verde)}.est.e{background:#E8EFF7;color:#2D5D8E}
+.toast-demo{position:absolute;right:16px;bottom:16px;display:flex;gap:10px;align-items:center;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;box-shadow:var(--shadow);opacity:0}
+.toast-demo.on{animation:toastIn 3.6s var(--ease) forwards}
+.toast-demo .ok{width:20px;height:20px;border-radius:50%;background:var(--verde-2);display:grid;place-items:center;color:#fff;font-size:12px}
+
+/* ---------- Modelo MRP ---------- */
+.map{display:grid;grid-template-columns:1fr 72px 1.15fr 72px 1fr;align-items:center}
+.col{display:flex;flex-direction:column;gap:16px}
+.box{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:transform .45s var(--ease),box-shadow .45s,border-color .45s;overflow:hidden}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--tricolor);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.box:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.box:hover::before{transform:scaleX(1)}
+.box b{display:block;font-family:var(--f-display);font-size:18px}
+.box span{font-size:14px;color:var(--muted)}
+.who{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sol-soft);color:var(--sol-deep)}
+.core{background:radial-gradient(circle at 30% 15%,#22985A,transparent 60%),radial-gradient(circle at 90% 100%,rgba(205,33,29,.5),transparent 50%),#0C3D22;color:#fff;border-color:transparent;text-align:center;padding:34px 24px;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.06) inset}
+.core img{width:84px;height:84px;margin:0 auto 14px;animation:spin 24s linear infinite;filter:drop-shadow(0 8px 20px rgba(245,205,19,.5))}
+.core b{font-size:23px;color:#fff}
+.core span{color:rgba(255,255,255,.82)}
+.flujo{position:relative;height:2px;background:linear-gradient(90deg,transparent,var(--line) 15%,var(--line) 85%,transparent)}
+.flujo i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--verde);box-shadow:0 0 12px var(--verde);animation:travel 2.4s linear infinite}
+.flujo i:nth-child(2){animation-delay:-.8s}.flujo i:nth-child(3){animation-delay:-1.6s}
+.flujo.r i{background:var(--rojo);box-shadow:0 0 12px var(--rojo)}
+.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.tags span{font-size:14px;padding:8px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:600;transition:transform .35s var(--spring),border-color .3s,color .3s}
+.tags span:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--verde);color:var(--verde)}
+
+/* ---------- Recorrido del pedido (avanza con el scroll) ---------- */
+.recorrido{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.pegado{position:sticky;top:110px}
+.pantalla{position:relative;aspect-ratio:4/3.2;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 20% 10%,#22985A,transparent 55%),radial-gradient(circle at 100% 100%,rgba(245,205,19,.35),transparent 50%),#0C3D22;box-shadow:var(--shadow);color:#fff;display:grid;place-items:center}
+.pantalla .esc{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;padding:28px;text-align:center;opacity:0;transform:scale(.92) translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.pantalla .esc.on{opacity:1;transform:none}
+.pantalla .esc svg{width:min(46%,190px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.pantalla .esc b{font-family:var(--f-display);font-size:24px}
+.pantalla .esc small{color:rgba(255,255,255,.75);font-size:14px;max-width:34ch}
+.pantalla .num{position:absolute;left:22px;top:18px;font-family:var(--f-display);font-size:64px;font-weight:900;opacity:.16;line-height:1}
+.pasos{position:relative;padding:0 0 0 56px}
+.pasos ol{list-style:none;margin:0;padding:0}
+.pasos::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+.pasos .llenado{position:absolute;left:19px;top:8px;width:3px;border-radius:3px;background:linear-gradient(var(--verde),var(--sol),var(--rojo));height:0;transition:height .2s linear}
+.pasos .camion{position:absolute;left:3px;top:0;width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;transition:top .2s linear;z-index:2}
+.pasos .camion svg{width:20px;height:20px;color:var(--verde)}
+.pasos li{position:relative;padding:22px 24px;margin-bottom:18px;border-radius:18px;border:1px solid transparent;transition:background .5s,border-color .5s,opacity .5s,transform .5s var(--ease);opacity:.45}
+.pasos li.on{opacity:1;background:var(--surface);border-color:var(--line);box-shadow:var(--shadow);transform:translateX(6px)}
+.pasos li small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rojo)}
+.pasos li b{display:block;font-family:var(--f-display);font-size:22px;margin:4px 0 6px}
+.pasos li span{color:var(--muted);font-size:15px}
+.pasos li .rol{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--verde-soft);color:var(--verde)}
+
+/* ---------- Funciones (bento) ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(210px,auto);gap:16px}
+.card{--x:50%;--y:50%;position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--surface);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:transform .5s var(--ease),box-shadow .5s,border-color .4s;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x) var(--y),color-mix(in srgb,var(--verde) 14%,transparent),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(300px circle at var(--x) var(--y),var(--verde),transparent 50%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{box-shadow:var(--shadow)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card h3{font-size:22px}
+.card p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.card .ilu{position:relative;height:110px;display:grid;place-items:center}
+.card.ancha{grid-column:span 2}
+.card.alta{grid-row:span 2}
+.card.oscura{background:radial-gradient(circle at 0% 0%,#1F8A4C,transparent 55%),#0C3D22;color:#fff;border-color:transparent}
+.card.oscura p{color:rgba(255,255,255,.78)}
+/* ilustraciones */
+.wa{display:flex;flex-direction:column;gap:8px;width:100%;max-width:260px}
+.wa div{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:12.5px}
+.wa div.yo{align-self:flex-end;background:#DCF8C6;color:#14201A;border-color:transparent;border-radius:14px 14px 4px 14px}
+.wa .tipeo{display:flex;gap:4px;padding:10px 12px}
+.wa .tipeo i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.wa .tipeo i:nth-child(2){animation-delay:.2s}.wa .tipeo i:nth-child(3){animation-delay:.4s}
+.campana{width:64px;height:64px;color:var(--sol-deep);transform-origin:50% 8%;animation:ring 2.6s ease-in-out infinite}
+.campana-wrap{position:relative}
+.campana-wrap b{position:absolute;top:2px;right:-4px;background:var(--rojo);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-family:var(--f-body)}
+.mini-barras{display:flex;align-items:flex-end;gap:7px;height:96px;width:100%;max-width:240px}
+.mini-barras i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(var(--verde-2),var(--verde));transform-origin:bottom}
+.card.in .mini-barras i{animation:barUp 1.2s var(--ease) both}
+.mini-barras i:nth-child(2){animation-delay:.08s!important}.mini-barras i:nth-child(3){animation-delay:.16s!important}.mini-barras i:nth-child(4){animation-delay:.24s!important}.mini-barras i:nth-child(5){animation-delay:.32s!important}.mini-barras i:nth-child(6){animation-delay:.4s!important}.mini-barras i:nth-child(7){animation-delay:.48s!important}
+.mini-barras i:nth-child(even){background:linear-gradient(var(--sol),var(--sol-2))}
+.cupon{position:relative;display:flex;align-items:center;gap:14px;padding:14px 22px;border-radius:14px;background:var(--sol);color:#14201A;font-weight:800;font-size:22px;letter-spacing:.06em;overflow:hidden;transform:rotate(-4deg)}
+.cupon::before,.cupon::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--surface)}
+.cupon::before{left:-11px}.cupon::after{right:-11px}
+.cupon small{font-size:12px;font-weight:700;letter-spacing:0;border-left:2px dashed rgba(0,0,0,.25);padding-left:12px}
+.cupon .brillo{position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+.ruta{position:relative;width:100%;height:84px;overflow:hidden}
+.ruta::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:3px;background:repeating-linear-gradient(90deg,color-mix(in srgb,currentColor 50%,transparent) 0 18px,transparent 18px 40px);animation:road .6s linear infinite}
+.ruta svg{position:absolute;bottom:18px;left:0;width:84px;height:56px;animation:drive 5s linear infinite}
+.ruta .casa{position:absolute;right:8px;bottom:19px;width:44px;height:44px;opacity:.85}
+.nube{position:relative;width:96px;height:72px}
+.nube svg{width:100%;height:100%}
+.nube .flecha{animation:cloudUp 2s ease-in-out infinite}
+.seg{display:flex;align-items:center;width:100%;max-width:260px}
+.seg i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--surface);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;transition:background .4s,border-color .4s}
+.seg u{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
+.seg u::after{content:"";position:absolute;inset:0;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.seg .ok{background:var(--verde);border-color:var(--verde)}
+.seg u.ok::after{transform:scaleX(1)}
+.sello{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;border:3px solid var(--verde);color:var(--verde);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:1.2;animation:stamp 3s ease-in-out infinite}
+.telefono{width:78px;height:132px;border-radius:16px;border:3px solid currentColor;position:relative;display:grid;place-items:center;opacity:.9}
+.telefono::before{content:"";position:absolute;top:6px;width:24px;height:4px;border-radius:2px;background:currentColor;opacity:.5}
+.telefono img{width:38px;height:38px;border-radius:10px;animation:floaty 3s ease-in-out infinite}
+
+/* ---------- Números ---------- */
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.numeros div{position:relative;padding:28px 24px;border-radius:22px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.numeros b{display:block;font-family:var(--f-display);font-size:clamp(44px,5vw,68px);font-weight:900;line-height:1;letter-spacing:-.03em;background:linear-gradient(135deg,var(--verde),var(--verde-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.numeros div:nth-child(2) b{background-image:linear-gradient(135deg,var(--sol-deep),var(--sol-2))}
+.numeros div:nth-child(3) b{background-image:linear-gradient(135deg,var(--rojo),#F07A4F)}
+.numeros span{display:block;margin-top:8px;color:var(--muted);font-weight:500}
+
+/* ---------- Tecnología ---------- */
+.tech{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tech div{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .45s var(--spring),border-color .3s;overflow:hidden}
+.tech div:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--verde)}
+.tech small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--rojo)}
+.tech b{font-size:17px}
+
+/* ---------- Llamado final ---------- */
+.cta{position:relative;overflow:hidden;border-radius:32px;padding:clamp(36px,6vw,80px);background:radial-gradient(circle at 10% 10%,#22985A,transparent 45%),radial-gradient(circle at 95% 90%,rgba(205,33,29,.6),transparent 45%),#0C3D22;color:#F3F7F2;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:32px;align-items:center;isolation:isolate}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--tricolor)}
+.cta h2{font-size:clamp(34px,4.4vw,60px);color:#fff}
+.cta h2 em{color:var(--sol)}
+.cta p{color:rgba(243,247,242,.82);margin-top:14px;max-width:52ch;font-size:18px}
+.cta .sol-g{position:absolute;right:-90px;bottom:-90px;width:340px;opacity:.2;animation:spin 50s linear infinite;z-index:-1}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.roles span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+
+footer{border-top:1px solid var(--line);padding-block:40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--ink)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1020px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:left}
+  .escena{max-width:440px}
+  .map{grid-template-columns:minmax(0,1fr);gap:16px}
+  .flujo{width:2px;height:48px;margin-inline:auto;background:linear-gradient(transparent,var(--line) 15%,var(--line) 85%,transparent)}
+  .flujo i{left:50%!important;margin:-5px 0 0 -5px;animation-name:travelV}
+  .recorrido{grid-template-columns:minmax(0,1fr)}
+  .pegado{position:relative;top:0}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tech{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .app aside{display:none}
+}
+@media (max-width:760px){
+  nav.links{display:none}
+  .head-actions{margin-left:auto}
+  .flota.b{right:0}.flota.a{left:0}
+  .kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dos-col{grid-template-columns:minmax(0,1fr)}
+  .pantalla{display:none}
+  .pasos li{opacity:1}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .card.ancha{grid-column:auto}
+  .card.alta{grid-row:auto}
+  .flota{font-size:12px;padding:8px 10px}
+  .flota.c{display:none}
+}
+@media (max-width:440px){.full{display:none}.logo b{font-size:17px}.head-actions .btn{padding:9px 14px;font-size:13px}header .wrap{gap:8px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.hero h1 .w{opacity:1;transform:none}
+  .ventana{transform:none}.barras i{transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* =========================================================================
+   Agregados para los agentes del SGC (mismo sistema visual de Seminario)
+   ========================================================================= */
+.hero h1{font-size:clamp(40px,5.4vw,72px)}
+.hero h1 .grad{padding-right:.12em}
+.nucleo img{padding:4%}
+.numeros div b{font-size:clamp(40px,4.6vw,62px)}
+
+/* Tarjetas de los agentes */
+.agentes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.agente{display:flex;flex-direction:column;gap:14px}
+.agente .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.agente.g .tag{background:var(--verde-soft);color:var(--verde)}
+.agente.a .tag{background:var(--rojo-soft);color:var(--rojo)}
+.card.oscura .tag{background:rgba(255,255,255,.12);color:#fff}
+.agente ul{margin:0;padding-left:1.1em;display:grid;gap:7px;font-size:15px}
+.card.oscura .agente-li{color:rgba(255,255,255,.86)}
+.phva{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.phva span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.phva span.on{background:var(--sol);border-color:var(--sol);color:#14201A}
+.card.oscura .phva span{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.card.oscura .phva span.on{color:#14201A}
+.code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86em;background:var(--sol-soft);color:var(--ink);padding:.05em .4em;border-radius:5px;white-space:nowrap}
+.card.oscura .code{background:rgba(245,205,19,.18);color:#fff}
+.reglas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.reglas .card{min-height:0;padding:22px}
+.reglas .card h3{font-size:19px}
+.reglas .num-r{font-family:var(--f-display);font-size:40px;font-weight:900;line-height:1;color:var(--sol-deep)}
+
+/* Demo: ventana con el chat */
+.app.chatapp{grid-template-columns:220px minmax(0,1fr);min-height:600px}
+.app.chatapp aside .tab{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:2px;transition:background .25s,color .25s}
+.app.chatapp aside .tab small{font-weight:500;font-size:11.5px;color:var(--muted)}
+.app.chatapp aside .tab:hover{background:var(--bg)}
+.app.chatapp aside .tab[aria-selected="true"]{background:var(--verde-soft);color:var(--verde)}
+.app.chatapp aside .tab#tab-auditor[aria-selected="true"]{background:var(--rojo-soft);color:var(--rojo)}
+.app.chatapp aside .tab:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.app.chatapp aside .fuentes{margin-top:auto;padding:12px 10px 4px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.5}
+.app.chatapp main{padding:0;gap:0;display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-head .quien{font-family:var(--f-display);font-weight:800;font-size:18px}
+.chat-head .quien small{font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--muted);margin-left:8px}
+.chat-head button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:6px 14px;font:600 13px var(--f-body);cursor:pointer;transition:border-color .2s,color .2s}
+.chat-head button:hover{border-color:var(--ink);color:var(--ink)}
+.log{padding:18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:520px;min-width:0;background:var(--surface-2)}
+.msg{max-width:88%;border-radius:16px;padding:12px 15px;font-size:15px;min-width:0;overflow-wrap:anywhere;animation:fadeUp .45s var(--ease) both}
+.msg.u{align-self:flex-end;background:var(--verde);color:#fff;border-radius:16px 16px 4px 16px}
+.msg.u .lbl{color:rgba(255,255,255,.8)}
+.msg.b{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;box-shadow:0 2px 6px -2px rgba(20,40,28,.08)}
+.msg .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .msg p+p,.msg p+ul,.msg ul+p,.msg p+ol,.msg ol+p,.msg h5+p,.msg h5+ul{margin-top:8px}
 .msg ul,.msg ol{margin:6px 0 0;padding-left:1.2em}
-.msg h5{font:700 .95rem var(--f-display);margin:10px 0 0}
-.msg table{border-collapse:collapse;font-size:.85rem;margin-top:8px}
+.msg h5{font-family:var(--f-display);font-size:16px;margin:10px 0 0}
+.msg table{border-collapse:collapse;font-size:13px;margin-top:8px}
 .msg .tw{overflow-x:auto;max-width:100%}
 .msg td,.msg th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
-.msg code{font:500 .85em var(--f-mono);background:var(--sol-soft);padding:0 .3em;border-radius:3px}
-.example-note{align-self:center;font:500 .85rem var(--f-body);color:var(--muted)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 .83rem var(--f-body);cursor:pointer;text-align:left}
-.compose{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-end}
-.compose textarea{flex:1;min-width:0;resize:vertical;min-height:46px;max-height:180px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:400 .95rem var(--f-body);background:var(--bg);color:var(--ink)}
-.compose button{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:12px 18px;font:600 .9rem var(--f-body);cursor:pointer}
-.compose button[disabled]{opacity:.5;cursor:default}
-.status{font:500 .8rem var(--f-mono);color:var(--muted);padding:0 16px 10px;min-height:1.2em}
-.demo .hint{margin-top:14px;font-size:.88rem;color:color-mix(in srgb,var(--horno-ink) 75%,transparent)}
+.msg code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:var(--sol-soft);padding:0 .3em;border-radius:4px}
+.example-note{align-self:center;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 4px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 13px var(--f-body);cursor:pointer;text-align:left;transition:border-color .25s,color .25s,transform .35s var(--spring)}
+.chip:hover{border-color:var(--verde);color:var(--verde);transform:translateY(-2px)}
+.chip[disabled]{opacity:.5;cursor:default;transform:none}
+.status{font-size:12.5px;color:var(--rojo);padding:4px 18px 0;min-height:1.2em}
+.compose{display:flex;gap:10px;padding:12px 18px 16px;align-items:flex-end}
+.compose textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:180px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:400 15px var(--f-body);background:var(--surface);color:var(--ink)}
+.compose textarea:focus{outline:2px solid var(--verde);outline-offset:1px}
+.compose .btn{padding:12px 22px}
+.demo-nota{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
 
-/* BENEFICIOS */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}
-.cols h3{margin-bottom:12px}
-.cols ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
-.close{background:var(--sol-soft)}
-.team{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:.95rem}
+/* Valor y límites */
+.valor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.valor .box ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:8px;color:var(--muted);font-size:15px}
+.valor .box b{font-size:22px}
+.docentes{margin-top:8px;font-size:13px}
 
-@media (max-width:860px){
-  .hero .wrap,.agents,.skill,.cols{grid-template-columns:1fr}
-  .flow{grid-template-columns:1fr 1fr}
-  .stat{grid-template-columns:1fr}
-  .sun{max-width:260px}
+@media (max-width:1020px){
+  .agentes,.valor{grid-template-columns:minmax(0,1fr)}
+  .reglas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app.chatapp{grid-template-columns:minmax(0,1fr)}
+  .app.chatapp aside{display:flex;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}
+  .app.chatapp aside b,.app.chatapp aside .fuentes{display:none}
 }
-@media (max-width:480px){.flow{grid-template-columns:1fr} section{padding-block:52px} .msg{max-width:100%}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-html{scroll-behavior:smooth}
-
-/* MOVIMIENTO (GSAP + Lenis; efectos al estilo React Bits) */
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sol);transform-origin:0 50%;transform:scaleX(0);z-index:50;pointer-events:none}
-.band{background:var(--sol);color:#1b1404;overflow:hidden}
-.band-track{display:flex;width:max-content;white-space:nowrap;padding-block:16px;font:800 clamp(1.1rem,2.4vw,1.6rem)/1 var(--f-display);letter-spacing:-.01em}
-.band-track span{display:inline-flex;align-items:center;gap:10px;padding-right:34px}
-.band-track span::after{content:"";width:10px;height:10px;border-radius:50%;background:#1b1404;margin-left:24px;opacity:.55}
-.band-track i{font:600 .62em var(--f-mono);font-style:normal;border:1.5px solid currentColor;border-radius:5px;padding:3px 6px;opacity:.75}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-.w.v{overflow:visible}
-.wi{display:inline-block}
-.topbar{position:sticky;top:0;z-index:40;background:var(--horno);color:var(--horno-ink);border-bottom:1px solid color-mix(in srgb,var(--horno-ink) 14%,transparent)}
-.topbar .wrap{display:flex;align-items:center;gap:24px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font:800 1.05rem var(--f-display);text-decoration:none}
-.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--sol)}
-.brand small{font:600 .75rem var(--f-body);border:1px solid color-mix(in srgb,var(--horno-ink) 35%,transparent);border-radius:4px;padding:1px 6px;opacity:.85}
-.topbar .links{display:flex;gap:22px;margin-left:auto;font:500 .93rem var(--f-body)}
-.topbar .links a{text-decoration:none;opacity:.8}
-.topbar .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.btn.sm{padding:8px 16px;font-size:.88rem}
-html{scroll-padding-top:64px}
-@media (max-width:760px){.topbar .links{display:none}.topbar .btn.sm{margin-left:auto}}
-.spot{position:relative;isolation:isolate}
-.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--sol) 20%,transparent),transparent 65%);opacity:0;transition:opacity .35s;z-index:-1;pointer-events:none}
-.spot:hover::before{opacity:1}
+@media (max-width:560px){
+  .reglas{grid-template-columns:minmax(0,1fr)}
+  .msg{max-width:100%}
+  .compose{flex-direction:column;align-items:stretch}
+}
 </style>
 </head>
 <body>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
 
-<div class="progress" aria-hidden="true"></div>
-<nav class="topbar" aria-label="Secciones">
+<header id="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>El Sol Tucumano <small>SGC</small></a>
-    <div class="links"><a href="#problema">Problema</a><a href="#agentes">Agentes</a><a href="#como">Cómo funcionan</a><a href="#valor">Alcance</a></div>
-    <a class="btn primary sm" href="#demo">Probar la demo</a>
-  </div>
-</nav>
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">TFI Gestión de la Calidad · UTN FRT · ISO 9001:2015</p>
-      <h1>El SGC de la panadería, <em>con dos agentes</em> que lo hacen andar</h1>
-      <p class="lead">Diseñamos el Sistema de Gestión de la Calidad de la Panadería «El Sol Tucumano». Ahora le sumamos dos agentes de inteligencia artificial: uno que gestiona los puntos del sistema y otro que ayuda en auditorías, no conformidades y acciones correctivas.</p>
-      <div class="meta"><span>14 procesos</span><span>12 riesgos</span><span>6 objetivos</span><span>20 registros</span></div>
-      <div class="btns">
-        <a class="btn primary" href="#demo">Probar los agentes</a>
-        <a class="btn ghost" href="#agentes">Ver cómo funcionan</a>
-      </div>
-    </div>
-    <div class="sun" aria-hidden="true">
-      <canvas id="sunCanvas" width="680" height="680"></canvas>
-      <div class="ticket">
-        <b>Tablero R-PE-08 · Oct</b>
-        <div class="row"><span>FI-01 Entregas</span><span>91 %</span></div>
-        <div class="row"><span>FI-02 Reclamos</span><span>1,8</span></div>
-        <div class="row"><span>FI-04 Merma</span><span>6,2 %</span></div>
-        <div class="row"><span>FI-05 Faltantes</span><span>0</span></div>
-      </div>
+    <a class="logo" href="#inicio"><img src="/marca/sol-192.png" alt=""><b>El Sol <i>Tucumano</i></b></a>
+    <nav class="links" aria-label="Secciones">
+      <span class="pill" aria-hidden="true"></span>
+      <a href="#problema">Problema</a>
+      <a href="#agentes">Agentes</a>
+      <a href="#como">Cómo funcionan</a>
+      <a href="#demo">Demo</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" type="button" id="tema" aria-label="Cambiar tema"></button>
+      <a class="btn magnet" href="#demo">Probar<span class="full">&nbsp;los agentes</span></a>
     </div>
   </div>
 </header>
 
-
-<main>
-  <section id="problema">
+<main id="inicio">
+  <!-- ===================== HÉROE ===================== -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="aura v" data-p="-30"></span><span class="aura s" data-p="20"></span><span class="aura r" data-p="35"></span>
+      <canvas id="harina"></canvas>
+    </div>
     <div class="wrap">
-      <div class="narrow">
-        <p class="eyebrow">El punto de partida</p>
-        <h2>Un SGC en papel no se sostiene solo</h2>
-        <p style="margin-top:16px">«El Sol Tucumano» tiene más de 40 años, unos 20 empleados y reparto propio a almacenes, despensas y rotiserías. El TFI le dio política, objetivos, fichas, registros y un programa de auditorías. El riesgo es que, con el trabajo diario del horno y el reparto, nadie tenga tiempo de completar el tablero, analizar una no conformidad o preparar la próxima auditoría.</p>
+      <div>
+        <span class="chip-live"><b>Nuevo</b><span class="dot"></span>Dos agentes de IA para el SGC ISO 9001:2015</span>
+        <h1 aria-label="El SGC de la panadería, con agentes que lo hacen andar.">
+          <span class="w" style="animation-delay:.05s">El</span> <span class="w" style="animation-delay:.12s">SGC</span> <span class="w" style="animation-delay:.19s">de</span> <span class="w" style="animation-delay:.26s">la</span> <span class="w" style="animation-delay:.33s">panadería,</span><br>
+          <span class="w" style="animation-delay:.42s">con</span> <span class="w" style="animation-delay:.49s">agentes</span> <span class="w grad" style="animation-delay:.58s">que&nbsp;lo&nbsp;hacen&nbsp;andar.</span>
+        </h1>
+        <p class="lead">Diseñamos el Sistema de Gestión de la Calidad de la Panadería «El Sol Tucumano». Ahora le sumamos dos agentes: uno que gestiona los puntos del sistema y otro que ayuda en auditorías, no conformidades y acciones correctivas.</p>
+        <div class="ctas">
+          <a class="btn magnet" href="#demo">Probar los agentes <span class="arrow">→</span></a>
+          <a class="btn ghost" href="#como">Ver cómo funcionan</a>
+        </div>
+        <div class="confian">
+          <div class="avatares" aria-hidden="true"><span style="background:#167B41">G</span><span style="background:#CD211D">A</span></div>
+          <span>Gestor del SGC y Auditor y de Mejora · ISO 9001, ISO 19011 y el TFI completo.</span>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat"><div class="n">8 de 12</div><p>riesgos de la matriz tienen nivel alto, y seis vienen de la falta de registros.</p></div>
-        <div class="stat"><div class="n">4</div><p>auditorías internas al año en el programa: abril, junio, agosto y octubre.</p></div>
-        <div class="stat"><div class="n">2 mediciones</div><p>seguidas fuera de meta obligan a abrir una acción correctiva.</p></div>
+
+      <div class="escena" id="escena" aria-hidden="true">
+        <div class="capa" data-d="12">
+          <div class="rayos">
+            <svg viewBox="0 0 200 200"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#F5CD13"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs>
+              <g fill="url(#gr)" opacity=".9" id="rayos-g"></g></svg>
+          </div>
+          <div class="halo"></div>
+        </div>
+        <div class="capa" data-d="22">
+          <div class="orbita o2"><span class="pan p1"><svg viewBox="0 0 64 64"><use href="#ic-trigo"/></svg></span><span class="pan p2"><svg viewBox="0 0 64 64"><use href="#ic-rosquilla"/></svg></span></div>
+          <div class="orbita"><span class="pan p1"><svg viewBox="0 0 64 64"><use href="#ic-baguette"/></svg></span><span class="pan p2"><svg viewBox="0 0 64 64"><use href="#ic-pan"/></svg></span><span class="pan p3"><svg viewBox="0 0 64 64"><use href="#ic-medialuna"/></svg></span></div>
+        </div>
+        <div class="capa" data-d="6"><div class="nucleo"><img src="/marca/sol-512.png" alt=""></div></div>
+        <div class="capa" data-d="30">
+          <div class="flota a"><span class="ic" style="background:var(--sol-soft);color:var(--sol-deep)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div>FI-01 · 91&nbsp;%<small>Zona amarilla, ver R-PE-08</small></div></div>
+          <div class="flota b"><span class="ic" style="background:var(--rojo-soft);color:var(--rojo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><div>NC detectada<small>Abrir R-PE-07</small></div></div>
+          <div class="flota c"><span class="ic" style="background:var(--verde-soft);color:var(--verde)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div>Acción eficaz<small>Verificada a los 60 días</small></div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="agentes">
+  <div class="cintas" aria-hidden="true">
+    <div class="cinta"><div class="pista" id="pista1"></div></div>
+    <div class="cinta dos"><div class="pista" id="pista2"></div></div>
+  </div>
+
+  <!-- ===================== PROBLEMA ===================== -->
+  <section class="sec" id="problema">
     <div class="wrap">
-      <p class="eyebrow">La propuesta</p>
-      <h2>Dos agentes, uno para cada mitad del ciclo PHVA</h2>
-      <div class="agents">
-        <article class="agent g">
+      <div class="sec-h reveal"><span class="eyebrow">El punto de partida</span><h2>Un SGC en papel <em>no se sostiene solo</em></h2><p>«El Sol Tucumano» tiene más de 40 años, unos 20 empleados y reparto propio a almacenes, despensas y rotiserías. El TFI le dio política, objetivos, fichas, registros y un programa de auditorías. El riesgo es que, con el trabajo diario del horno y el reparto, nadie tenga tiempo de completar el tablero, analizar una no conformidad o preparar la próxima auditoría.</p></div>
+      <div class="numeros">
+        <div class="reveal"><b data-cuenta="8">0</b><span>de los 12 riesgos de la matriz tienen nivel alto</span></div>
+        <div class="reveal d1"><b data-cuenta="4">0</b><span>auditorías internas al año: abril, junio, agosto y octubre</span></div>
+        <div class="reveal d2"><b data-cuenta="6">0</b><span>objetivos con indicador y semáforo (FI-01 a FI-06)</span></div>
+        <div class="reveal d3"><b data-cuenta="2">0</b><span>mediciones seguidas fuera de meta obligan a abrir una acción correctiva</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AGENTES ===================== -->
+  <section class="sec" id="agentes" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h centro reveal"><span class="eyebrow">La propuesta</span><h2>Dos agentes, <em>uno para cada mitad</em> del ciclo PHVA</h2><p>Cada uno tiene su rol, igual que en la empresa: uno gestiona el sistema y el otro lo audita y lo mejora.</p></div>
+      <div class="agentes">
+        <article class="card agente g reveal">
           <span class="tag">Agente Gestor del SGC</span>
           <h3>Mantiene el sistema al día</h3>
           <p>Acompaña al gerente y al responsable de calidad en la gestión diaria de los puntos del sistema.</p>
           <ul>
             <li>Interpreta los indicadores <span class="code">FI-01</span> a <span class="code">FI-06</span> con su semáforo y dice qué hacer.</li>
             <li>Revisa y actualiza la matriz de riesgos y oportunidades.</li>
-            <li>Arma la planificación de un objetivo: qué, recursos, quién, cuándo y cómo se evalúa.</li>
+            <li>Arma la planificación de un objetivo: qué, recursos, quién, cuándo y cómo se evalúa (6.2.2).</li>
             <li>Prepara la encuesta de satisfacción, el plan de capacitación y la evaluación de proveedores.</li>
             <li>Reúne las entradas de la revisión por la dirección (9.3.2).</li>
           </ul>
-          <div class="phva"><span class="pill on">P Planificar</span><span class="pill on">H Hacer</span><span class="pill">V Verificar</span><span class="pill">A Actuar</span></div>
+          <div class="phva"><span class="on">P Planificar</span><span class="on">H Hacer</span><span>V Verificar</span><span>A Actuar</span></div>
         </article>
-        <article class="agent a">
+        <article class="card agente a oscura reveal d1">
           <span class="tag">Agente Auditor y de Mejora</span>
           <h3>Encuentra el problema y su causa</h3>
           <p>Ayuda a planificar las auditorías internas y a tratar cada desvío hasta verificar que no se repita.</p>
-          <ul>
+          <ul class="agente-li">
             <li>Arma el plan de auditoría <span class="code">R-PE-01</span> y la lista de verificación <span class="code">R-PE-02</span>.</li>
             <li>Clasifica cada hallazgo en NC, OBS u OPM y lo redacta con criterio, condición, causa, consecuencia y recomendación.</li>
             <li>Guía el análisis de causa raíz con 5 porqués o Ishikawa (6M).</li>
             <li>Completa el registro de no conformidad <span class="code">R-PE-07</span> y el seguimiento <span class="code">R-PE-09</span>.</li>
             <li>No cierra nada sin verificar la eficacia de la acción.</li>
           </ul>
-          <div class="phva"><span class="pill">P Planificar</span><span class="pill">H Hacer</span><span class="pill on">V Verificar</span><span class="pill on">A Actuar</span></div>
+          <div class="phva"><span>P Planificar</span><span>H Hacer</span><span class="on">V Verificar</span><span class="on">A Actuar</span></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="como">
-    <div class="wrap">
-      <p class="eyebrow">Cómo funcionan</p>
-      <h2>Un modelo de lenguaje con una skill del SGC</h2>
-      <p class="narrow" style="margin-top:16px">Cada agente es un modelo de IA (Gemini, de Google) que trabaja con una <b>skill</b>: un archivo de instrucciones con el conocimiento del SGC de la panadería, las reglas de la norma y los formatos de los registros. Así responde con los códigos y criterios del TFI, y no con consejos genéricos. El gestor lee las partes del TFI de contexto, riesgos, objetivos, satisfacción, personal, capacitación, proveedores y revisión por la dirección; el auditor lee el procedimiento del proceso elegido, las fichas, el control de producto no conforme, el programa y la lista de verificación de auditoría, los ejemplos de acciones correctivas y los requisitos de la norma.</p>
-      <div class="flow">
-        <div class="step"><span class="k">1 · Entrada</span><h4>El usuario pregunta</h4><p>Un dato del tablero, un reclamo o un hallazgo de auditoría.</p></div>
-        <div class="step"><span class="k">2 · Contexto</span><h4>Lee la skill</h4><p>Procesos, riesgos, objetivos, registros y reglas del SGC.</p></div>
-        <div class="step"><span class="k">3 · Norma</span><h4>Ubica el inciso</h4><p>Relaciona el caso con el punto de la ISO 9001 que aplica.</p></div>
-        <div class="step"><span class="k">4 · Salida</span><h4>Propone y registra</h4><p>Acción con responsable, plazo y el registro a completar.</p></div>
-        <div class="step"><span class="k">5 · Control</span><h4>Decide una persona</h4><p>El gerente aprueba; el agente no firma ni cierra nada solo.</p></div>
-      </div>
-      <div class="skill">
-        <pre data-lenis-prevent aria-label="Estructura de la skill del agente auditor">auditor-sgc-sol-tucumano/
-└── SKILL.md
-    ├── Rol: auditor interno y de mejora
-    ├── Contexto: procesos PE/PC/PS, riesgos R1–R12
-    ├── Programa anual de auditorías (4 por año)
-    ├── Clasificación: NC · OBS · OPM
-    ├── Hallazgo: criterio → condición → causa
-    │             → consecuencia → recomendación
-    ├── Causa raíz: 5 porqués · Ishikawa 6M
-    ├── Formatos: R-PE-01 · R-PE-02 · R-PE-07 · R-PE-09
-    └── Reglas: evidencia, independencia,
-                verificar eficacia antes de cerrar</pre>
-        <div class="notes">
-          <div><b>Una skill por agente.</b> El gestor y el auditor tienen instrucciones distintas, igual que en la empresa son roles distintos.</div>
-          <div><b>Independencia.</b> El auditor recuerda que nadie audita su propio trabajo (ISO 19011), como pide el inciso 9.2.</div>
-          <div><b>Evidencia antes que opinión.</b> Si falta un dato, el agente lo pide en vez de inventarlo.</div>
-          <div><b>Trazabilidad.</b> Todo lo que propone termina en un registro con código, para que quede evidencia del SGC.</div>
-        </div>
+      <div class="reglas">
+        <article class="card reveal"><span class="num-r">01</span><h3>Evidencia antes que opinión</h3><p>Si falta un dato, el agente lo pide en vez de inventarlo.</p></article>
+        <article class="card reveal d1"><span class="num-r">02</span><h3>Cita la fuente</h3><p>Nombra el punto del TFI y el inciso de la ISO 9001 que aplica.</p></article>
+        <article class="card reveal d2"><span class="num-r">03</span><h3>Independencia</h3><p>Recuerda que nadie audita su propio trabajo (ISO 19011).</p></article>
+        <article class="card reveal d3"><span class="num-r">04</span><h3>Próximo paso</h3><p>Cierra con una acción, un responsable, un plazo y el registro.</p></article>
       </div>
     </div>
   </section>
 
-  <section id="demo" class="demo">
+  <!-- ===================== CÓMO FUNCIONAN ===================== -->
+  <section class="sec" id="como" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Demo en vivo</p>
-      <h2>Probá los agentes</h2>
-      <div class="tabs" role="tablist" aria-label="Elegir agente">
-        <button class="tab" role="tab" id="tab-gestor" aria-selected="true" aria-controls="chat">Agente Gestor del SGC</button>
-        <button class="tab" role="tab" id="tab-auditor" aria-selected="false" aria-controls="chat">Agente Auditor y de Mejora</button>
-      </div>
-      <div class="chat" id="chat" role="tabpanel">
-        <div class="chat-head">
-          <div class="who" id="who">Agente Gestor del SGC<small>skill: gestor-sgc-sol-tucumano</small></div>
-          <button id="reset" type="button">Nueva conversación</button>
+      <div class="sec-h reveal"><span class="eyebrow">Cómo funcionan</span><h2>Un modelo de lenguaje <em>con el SGC adentro</em></h2><p>Cada agente es un modelo de IA (Gemini, de Google) que recibe en cada consulta sus instrucciones de rol y todo el conocimiento del sistema. Por eso responde con los códigos y criterios del TFI, y no con consejos genéricos.</p></div>
+      <div class="map">
+        <div class="col">
+          <div class="box reveal"><b>La consulta</b><span>Un dato del tablero, un reclamo o un hallazgo de auditoría.</span><br><span class="who">Gerente o responsable de calidad</span></div>
+          <div class="box reveal d1"><b>El conocimiento</b><span>TFI completo, ISO 9001 explicada, ISO 9000, ISO 19011 y el resumen de la materia.</span><br><span class="who">Se envía en cada consulta</span></div>
         </div>
-        <div class="log" id="log" aria-live="polite" data-lenis-prevent></div>
-        <div>
-          <div class="chips" id="chips"></div>
-          <div class="status" id="status"></div>
-          <form class="compose" id="form">
-            
-            <textarea id="q" rows="2" aria-label="Mensaje para el agente" placeholder="Escribí una situación de la panadería…"></textarea>
-            <button id="send" type="submit">Enviar</button>
-          </form>
+        <div class="flujo" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="box core reveal d2"><img src="/marca/sol-192.png" alt=""><b>El agente</b><span>Ubica el inciso de la norma, aplica las reglas del SGC y redacta la respuesta según su rol</span></div>
+        <div class="flujo r" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="col">
+          <div class="box reveal d2"><b>La respuesta</b><span>Con el punto del TFI y el inciso de la ISO 9001 que aplica.</span><br><span class="who">Cita la fuente</span></div>
+          <div class="box reveal d3"><b>El registro</b><span>Qué formulario completar: R-PE-07, R-PE-08, R-PS-01…</span><br><span class="who">Trazabilidad del SGC</span></div>
+          <div class="box reveal d4"><b>La decisión</b><span>El agente sugiere; aprueba y firma el responsable del proceso.</span><br><span class="who">Gerente</span></div>
         </div>
       </div>
-      <p class="hint">Las respuestas las genera en el momento un modelo de IA (Gemini). Es una demo con el plan gratuito: si aparece un aviso de límite, esperá un minuto y volvé a enviar.</p>
+      <div class="tags reveal"><span>TFI completo (v9)</span><span>ISO 9001:2015 explicada</span><span>ISO 9000 · ISO 19011</span><span>Resumen de la materia</span></div>
     </div>
   </section>
 
-  <section id="valor">
+  <!-- ===================== DEMO ===================== -->
+  <section class="sec" id="demo" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Qué aporta y qué no</p>
-      <h2>Una ayuda para el SGC, no un reemplazo de las personas</h2>
-      <div class="cols">
-        <div>
-          <h3>Beneficios</h3>
+      <div class="sec-h centro reveal"><span class="eyebrow">Demo en vivo</span><h2>Probá <em>los agentes</em></h2><p>Elegí un agente, tocá una consulta de ejemplo o escribí una situación de la panadería.</p></div>
+      <div class="demo reveal">
+        <div class="ventana" id="ventana">
+          <div class="barra"><i></i><i></i><i></i><span class="url">elsoltuc.netlify.app/agentes</span></div>
+          <div class="app chatapp">
+            <aside role="tablist" aria-label="Elegir agente">
+              <b><img src="/marca/sol-64.png" alt="">Agentes SGC</b>
+              <button class="tab" role="tab" id="tab-gestor" aria-selected="true" aria-controls="chat">Agente Gestor del SGC<small>Planificar y Hacer</small></button>
+              <button class="tab" role="tab" id="tab-auditor" aria-selected="false" aria-controls="chat">Agente Auditor y de Mejora<small>Verificar y Actuar</small></button>
+              <div class="fuentes">Conocimiento: TFI El Sol Tucumano (v9), ISO 9001:2015, ISO 9000, ISO 19011.</div>
+            </aside>
+            <main id="chat" role="tabpanel">
+              <div class="chat-head">
+                <div class="quien" id="who">Agente Gestor del SGC<small>skill: gestor-sgc-sol-tucumano</small></div>
+                <button id="reset" type="button">Nueva conversación</button>
+              </div>
+              <div class="log" id="log" aria-live="polite"></div>
+              <div>
+                <div class="chips" id="chips"></div>
+                <div class="status" id="status"></div>
+                <form class="compose" id="form">
+                  <textarea id="q" rows="2" aria-label="Mensaje para el agente" placeholder="Escribí una situación de la panadería…"></textarea>
+                  <button class="btn" id="send" type="submit">Enviar</button>
+                </form>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <p class="demo-nota">Las respuestas las genera en el momento un modelo de IA (Gemini). Es una demo con el plan gratuito: si aparece un aviso de límite, esperá un minuto y volvé a enviar.</p>
+    </div>
+  </section>
+
+  <!-- ===================== VALOR ===================== -->
+  <section class="sec" id="valor" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="eyebrow">Qué aporta y qué no</span><h2>Una ayuda para el SGC, <em>no un reemplazo</em> de las personas</h2></div>
+      <div class="valor">
+        <div class="box reveal"><b>Beneficios</b>
           <ul>
             <li>Los registros se completan a tiempo y con el mismo formato.</li>
             <li>Cada desvío se analiza hasta la causa raíz, no solo se corrige.</li>
@@ -337,8 +679,7 @@ html{scroll-padding-top:64px}
             <li>Ayuda a preparar la certificación y la postulación al programa del IDEP.</li>
           </ul>
         </div>
-        <div>
-          <h3>Límites y controles</h3>
+        <div class="box reveal d1"><b>Límites y controles</b>
           <ul>
             <li>El agente sugiere; aprueba y firma el responsable del proceso.</li>
             <li>No reemplaza al auditor: la auditoría necesita evidencia vista en el lugar.</li>
@@ -350,40 +691,175 @@ html{scroll-padding-top:64px}
     </div>
   </section>
 
-  <section class="close">
-    <div class="wrap narrow">
-      <p class="eyebrow">Cierre</p>
-      <h2>La calidad sale del horno todos los días</h2>
-      <p style="margin-top:16px">El SGC ordena qué hay que hacer. Los agentes ayudan a que se haga: medir, registrar, auditar y mejorar sin depender de que alguien se acuerde.</p>
-      <div class="team"><span>Rallé, Felicitas</span><span>Recalde, Tomás</span><span>Roldan, Lucas</span><span>Salas Vallejo, Facundo</span><span>Santillan Giuliano, Fabrizio</span></div>
-      <p style="margin-top:10px;color:var(--muted);font-size:.9rem">Docentes: Ing. Diana Solórzano · Lic. Juan Torres</p>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta reveal">
+        <img class="sol-g" src="/marca/sol-512.png" alt="" aria-hidden="true">
+        <div>
+          <h2>La calidad sale del horno <em>todos los días</em></h2>
+          <p>El SGC ordena qué hay que hacer. Los agentes ayudan a que se haga: medir, registrar, auditar y mejorar sin depender de que alguien se acuerde.</p>
+          <div class="roles"><span>Indicadores</span><span>Riesgos</span><span>Objetivos</span><span>Auditorías</span><span>No conformidades</span><span>Acciones correctivas</span><span>Revisión por la dirección</span></div>
+        </div>
+        <a class="btn sol magnet" href="#demo">Probar los agentes <span class="arrow">→</span></a>
+      </div>
     </div>
   </section>
 </main>
 
+<footer>
+  <div class="wrap">
+    <p><b>El Sol Tucumano</b> · Sistema de Gestión de la Calidad ISO 9001:2015 con agentes de IA<br>TFI Gestión de la Calidad · Universidad Tecnológica Nacional, Facultad Regional Tucumán · 2026</p>
+    <p>Rallé, Felicitas · Recalde, Tomás · Roldan, Lucas · Salas Vallejo, Facundo · Santillan Giuliano, Fabrizio<br><span class="docentes">Docentes: Ing. Diana Solórzano · Lic. Juan Torres</span></p>
+  </div>
+</footer>
+
+<!-- Ilustraciones de panes (se reutilizan con <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-baguette" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="6" y="24" width="52" height="16" rx="8" fill="#E2A54A"/><rect x="6" y="24" width="52" height="7" rx="3.5" fill="#F3CF8E" opacity=".7"/><path d="M16 26l5 12M26 26l5 12M36 26l5 12M46 26l5 12" stroke="#C47F2C" stroke-width="2.5" stroke-linecap="round"/></g></symbol>
+  <symbol id="ic-medialuna" viewBox="0 0 64 64"><path d="M8 40c4-18 18-26 24-26s20 8 24 26c-6-6-12-8-16-6-3-6-13-6-16 0-4-2-10 0-16 6z" fill="#E2A54A"/><path d="M24 34c2-8 14-8 16 0M32 16v16M22 22l6 12M42 22l-6 12" stroke="#C47F2C" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ic-pan" viewBox="0 0 64 64"><ellipse cx="32" cy="38" rx="24" ry="14" fill="#C47F2C"/><ellipse cx="32" cy="33" rx="24" ry="14" fill="#E2A54A"/><path d="M20 28c4 4 4 8 0 12M32 26c4 4 4 10 0 14M44 28c4 4 4 8 0 12" stroke="#F3CF8E" stroke-width="2.5" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ic-rosquilla" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#E2A54A"/><circle cx="32" cy="32" r="22" fill="none" stroke="#C47F2C" stroke-width="3" stroke-dasharray="3 6"/><circle cx="32" cy="32" r="8" fill="var(--surface)"/><circle cx="32" cy="32" r="15" fill="none" stroke="#F3CF8E" stroke-width="2" opacity=".8"/></symbol>
+  <symbol id="ic-trigo" viewBox="0 0 64 64"><path d="M32 58V14" stroke="#B98F06" stroke-width="3" stroke-linecap="round"/><g fill="#F5CD13"><ellipse cx="25" cy="22" rx="5" ry="8" transform="rotate(-30 25 22)"/><ellipse cx="39" cy="22" rx="5" ry="8" transform="rotate(30 39 22)"/><ellipse cx="25" cy="34" rx="5" ry="8" transform="rotate(-30 25 34)"/><ellipse cx="39" cy="34" rx="5" ry="8" transform="rotate(30 39 34)"/><ellipse cx="32" cy="12" rx="4.5" ry="8"/></g></symbol>
+</svg>
+
 <script>
-/* ---------- Sol del hero ---------- */
-(function(){
-  const c=document.getElementById('sunCanvas'); if(!c) return;
-  const x=c.getContext('2d'); const W=c.width, H=c.height, cx=W/2, cy=H/2;
-  const sol=getComputedStyle(document.documentElement).getPropertyValue('--sol').trim()||'#e39b16';
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function draw(t){
-    x.clearRect(0,0,W,H);
-    const rays=24;
-    for(let i=0;i<rays;i++){
-      const a=i/rays*Math.PI*2 + (reduce?0:t/12000);
-      const len= i%2? 300:330;
-      x.strokeStyle=sol; x.globalAlpha= i%2? .35:.7; x.lineWidth= i%2? 6:10; x.lineCap='round';
-      x.beginPath(); x.moveTo(cx+Math.cos(a)*200, cy+Math.sin(a)*200); x.lineTo(cx+Math.cos(a)*len, cy+Math.sin(a)*len); x.stroke();
-    }
-    x.globalAlpha=1; x.fillStyle=sol; x.beginPath(); x.arc(cx,cy,180,0,Math.PI*2); x.fill();
-    if(!reduce) requestAnimationFrame(draw);
+(function () {
+  var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  // ---------- Rayos del sol ----------
+  var g = $('#rayos-g'), html = '';
+  for (var k = 0; k < 24; k++) {
+    var largo = k % 2 ? 22 : 34;
+    html += '<path d="M100 ' + (100 - 58 - largo) + ' L' + (k % 2 ? 103.5 : 105) + ' ' + (100 - 56) + ' L' + (k % 2 ? 96.5 : 95) + ' ' + (100 - 56) + 'Z" transform="rotate(' + (k * 15) + ' 100 100)"/>';
   }
-  draw(0);
+  g.innerHTML = html;
+
+  // ---------- Cintas ----------
+  var t1 = ['Contexto', 'Liderazgo', 'Planificación', 'Apoyo', 'Operación', 'Evaluación', 'Mejora'], t2 = ['Indicadores', 'Riesgos', 'Auditoría interna', 'No conformidades', 'Causa raíz', 'Acción correctiva', 'Revisión por la dirección'];
+  function llenar(id, arr) { var s = ''; for (var r = 0; r < 4; r++) arr.forEach(function (w) { s += '<span>' + w + '</span>'; }); $(id).innerHTML = s; }
+  llenar('#pista1', t1); llenar('#pista2', t2);
+
+  // ---------- Harina flotando (canvas) ----------
+  var cv = $('#harina'), cx = cv.getContext('2d'), parts = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  function medir() { var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function crear() { parts = []; var n = Math.round(Math.min(70, W / 18)); for (var i = 0; i < n; i++) parts.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 2.2, vy: -(.15 + Math.random() * .45), vx: (Math.random() - .5) * .25, a: .15 + Math.random() * .5, f: Math.random() * 6.28 }); }
+  var raton = { x: -999, y: -999 };
+  function cuadro() {
+    cx.clearRect(0, 0, W, H);
+    var oscuro = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    parts.forEach(function (p) {
+      p.f += .02; p.x += p.vx + Math.sin(p.f) * .2; p.y += p.vy;
+      var dx = p.x - raton.x, dy = p.y - raton.y, d2 = dx * dx + dy * dy;
+      if (d2 < 9000) { var fz = (9000 - d2) / 9000 * 1.4; p.x += dx / 60 * fz; p.y += dy / 60 * fz; }
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283);
+      cx.fillStyle = oscuro ? 'rgba(247,215,74,' + p.a + ')' : 'rgba(185,143,6,' + (p.a * .8) + ')'; cx.fill();
+    });
+    requestAnimationFrame(cuadro);
+  }
+  if (!reducir) { medir(); crear(); requestAnimationFrame(cuadro); addEventListener('resize', function () { medir(); crear(); }); }
+
+  // ---------- Parallax del héroe con el mouse ----------
+  var escena = $('#escena'), hero = $('.hero');
+  if (!reducir && matchMedia('(pointer:fine)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+      raton.x = e.clientX - r.left; raton.y = e.clientY - r.top;
+      $$('.capa', escena).forEach(function (c) { var d = +c.dataset.d; c.style.transform = 'translate(' + (nx * d) + 'px,' + (ny * d) + 'px)'; });
+      $$('.aura').forEach(function (a) { var d = +a.dataset.p; a.style.transform = 'translate(' + (nx * d) + 'px,' + (ny * d) + 'px)'; });
+      escena.style.transform = 'rotateY(' + (nx * 8) + 'deg) rotateX(' + (-ny * 8) + 'deg)';
+    });
+    hero.addEventListener('pointerleave', function () { raton.x = raton.y = -999; $$('.capa', escena).forEach(function (c) { c.style.transform = ''; }); escena.style.transform = ''; });
+  }
+
+  // ---------- Contadores ----------
+  function contar(el) {
+    var fin = +el.dataset.cuenta, pesos = el.hasAttribute('data-pesos'), t0 = performance.now(), dur = 1600;
+    function paso(t) { var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4), v = Math.round(fin * e); el.textContent = pesos ? '$' + v.toLocaleString('es-AR') : v.toLocaleString('es-AR'); if (p < 1) requestAnimationFrame(paso); }
+    if (reducir) { el.textContent = pesos ? '$' + fin.toLocaleString('es-AR') : fin; return; }
+    requestAnimationFrame(paso);
+  }
+
+  // ---------- Aparecer al hacer scroll ----------
+  var io = 'IntersectionObserver' in window && !reducir ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; el.classList.add('in'); io.unobserve(el);
+      $$('[data-cuenta]', el).forEach(contar);
+    });
+  }, { threshold: .18, rootMargin: '0px 0px -50px 0px' }) : null;
+  var observar = $$('.reveal').concat([$('#ventana')]);
+  $$('.card').forEach(function (c) { if (observar.indexOf(c) < 0) observar.push(c); });
+  if (io) observar.forEach(function (el) { io.observe(el); });
+  else { observar.forEach(function (el) { el.classList.add('in'); }); $$('[data-cuenta]').forEach(contar); }
+
+  // ---------- Luz que sigue al mouse en las tarjetas + inclinación ----------
+  if (!reducir && matchMedia('(pointer:fine)').matches) {
+    $$('.card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', y + 'px');
+        c.style.transform = 'perspective(900px) rotateX(' + ((y / r.height - .5) * -5) + 'deg) rotateY(' + ((x / r.width - .5) * 5) + 'deg) translateY(-4px)';
+      });
+      c.addEventListener('pointerleave', function () { c.style.transform = ''; });
+    });
+    // Botones magnéticos
+    $$('.magnet').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .22) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)'; });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
+  // ---------- Encabezado, progreso y menú ----------
+  var header = $('#top'), links = $$('nav.links a'), pill = $('nav.links .pill'), barra = $('#progreso');
+  function moverPill(a) {
+    if (!a) { pill.style.opacity = 0; return; }
+    pill.style.opacity = 1; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + (a.offsetLeft) + 'px)';
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      header.classList.toggle('scrolled', scrollY > 10);
+      var max = document.documentElement.scrollHeight - innerHeight;
+      barra.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+      var actual = null;
+      links.forEach(function (a) { var s = $(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < 160) actual = a; });
+      links.forEach(function (a) { a.classList.toggle('on', a === actual); });
+      moverPill(actual);
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  links.forEach(function (a) { a.addEventListener('mouseenter', function () { moverPill(a); }); });
+  $('nav.links').addEventListener('mouseleave', onScroll);
+
+  // ---------- Onda al hacer clic ----------
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.btn, .icon-btn'); if (!b || reducir) return;
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, sp = document.createElement('span');
+    sp.className = 'ripple'; sp.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+    b.appendChild(sp); setTimeout(function () { sp.remove(); }, 650);
+  });
+
+  // ---------- Tema claro / oscuro (se comparte con el sistema) ----------
+  var btn = $('#tema');
+  var SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var LUNA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  function tema() { return document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function pintar() { btn.innerHTML = tema() === 'dark' ? SOL : LUNA; btn.setAttribute('aria-label', tema() === 'dark' ? 'Usar tema claro' : 'Usar tema oscuro'); }
+  btn.addEventListener('click', function () {
+    var n = tema() === 'dark' ? 'light' : 'dark';
+    var aplicar = function () { document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('tema', n); } catch (e) {} pintar(); };
+    if (document.startViewTransition && !reducir) document.startViewTransition(aplicar); else aplicar();
+  });
+  pintar();
 })();
-
-
+</script>
+<script>
 const AGENTS = {
 gestor:{name:'Agente Gestor del SGC', skill:'gestor-sgc-sol-tucumano', ph:'Ej.: FI-04 dio 6,2 % en octubre, ¿qué hacemos?',
   chips:['FI-01 dio 91 % en octubre. ¿Qué hacemos?','Armá la planificación del objetivo OC-4 (merma) con el 6.2.2','¿Qué entradas preparo para la revisión por la dirección?','Un proveedor de harina se atrasó dos veces este mes. ¿Qué riesgo es y qué hago?'],
@@ -519,84 +995,5 @@ async function send(){
 
 render();
 </script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
-/* ---------- Movimiento: GSAP + ScrollTrigger + Lenis, con efectos al estilo React Bits en JS puro ---------- */
-(function(){
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine=matchMedia('(pointer: fine)').matches;
-
-  if(reduce || !window.gsap) return;
-  const ST=window.ScrollTrigger; if(ST) gsap.registerPlugin(ST);
-
-  /* Lenis: scroll suave, sincronizado con GSAP */
-  let lenis=null;
-  if(window.Lenis){
-    try{
-      lenis=new Lenis({lerp:.09,smoothWheel:true});
-      if(ST) lenis.on('scroll',ST.update);
-      gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
-      document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-        const t=document.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); lenis.scrollTo(t,{duration:1.1,offset:-64});
-      }));
-    }catch(e){ lenis=null; }
-  }
-
-  /* Split text: separa en palabras sin perder <em> */
-  function split(el,visible){
-    const walk=n=>[...n.childNodes].forEach(c=>{
-      if(c.nodeType===3){
-        const f=document.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach(p=>{
-          if(!p) return; if(/^\s+$/.test(p)){f.append(p);return;}
-          const w=document.createElement('span'); w.className='w'+(visible?' v':'');
-          const i=document.createElement('span'); i.className='wi'; i.textContent=p; w.append(i); f.append(w);
-        });
-        c.replaceWith(f);
-      } else if(c.nodeType===1) walk(c);
-    });
-    walk(el); return el.querySelectorAll('.wi');
-  }
-
-  /* Hero: entrada simple */
-  gsap.timeline({defaults:{ease:'power3.out'}})
-    .from('.hero .eyebrow,.hero h1,.hero .lead,.hero .meta,.hero .btns',{y:16,autoAlpha:0,duration:.7,stagger:.07})
-    .from('.sun',{autoAlpha:0,scale:.9,duration:.9},'-=.6');
-
-  /* Cinta de códigos del SGC: su velocidad y sentido siguen al scroll (Scroll Velocity) */
-  const track=document.querySelector('.band-track');
-  if(track){
-    const loop=gsap.to(track,{xPercent:-50,duration:32,ease:'none',repeat:-1});
-    loop.totalTime(loop.duration()*200);
-    if(lenis){ lenis.on('scroll',e=>{ const v=e.velocity||0; if(!v) return; gsap.to(loop,{timeScale:(v>0?1:-1)*(1+Math.min(Math.abs(v)/3,5)),duration:.25,overwrite:true}); gsap.to(loop,{timeScale:v>0?1:-1,duration:1.2,delay:.3}); }); }
-  }
-
-  /* Si la página no scrollea sola (visor que la muestra entera), no se esconde nada esperando el scroll */
-  if(!ST || document.documentElement.scrollHeight - innerHeight < 200) return;
-
-  /* Barra de progreso de lectura */
-  gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
-
-  /* Entrada suave de bloques al bajar */
-  const blocks='main h2,.stat,.agent,.step,.skill pre,.skill .notes>div,.cols>div,.tabs,.chat';
-  gsap.set(blocks,{autoAlpha:0,y:30});
-  ST.batch(blocks,{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,duration:.6,stagger:.06,ease:'power3.out',overwrite:true})});
-
-  /* Count up en los números del problema */
-  document.querySelectorAll('.stat .n').forEach(n=>{
-    const m=n.textContent.match(/^(\d+)(.*)$/); if(!m) return;
-    const end=+m[1], rest=m[2], o={v:0}; n.textContent='0'+rest;
-    gsap.to(o,{v:end,duration:1.5,ease:'power2.out',scrollTrigger:{trigger:n,start:'top 88%'},onUpdate:()=>{n.textContent=Math.round(o.v)+rest;}});
-  });
-
-  /* Mensajes del chat que aparecen suaves */
-  const log=document.getElementById('log');
-  if(log) new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.classList.contains('msg')) gsap.from(n,{y:12,autoAlpha:0,duration:.45,ease:'power2.out'}); }))).observe(log,{childList:true});
-})();
-</script>
-
 </body>
 </html>
