@@ -49,12 +49,28 @@ export default async (req) => {
 
   let ultimo = null;
   const intentos = [];
+  const inicio = Date.now();
   for (const modelo of modelos()) {
-    const r = await fetch(`${API}/${modelo}:streamGenerateContent?alt=sse`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: pedido,
-    });
+    // Netlify corta la función a los ~10 s si todavía no empezó a responder: se reparte ese tiempo.
+    const resta = 9000 - (Date.now() - inicio);
+    if (resta < 1500) { intentos.push({ modelo, status: 0, detalle: "sin tiempo" }); break; }
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), resta);
+    let r;
+    try {
+      r = await fetch(`${API}/${modelo}:streamGenerateContent?alt=sse`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": key },
+        body: pedido,
+        signal: ctl.signal,
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      ultimo = { modelo, status: 0, detalle: "tiempo agotado o red: " + String(e && e.message).slice(0, 100) };
+      intentos.push(ultimo);
+      continue;
+    }
+    clearTimeout(timer);
     if (r.ok && r.body) {
       // Se reenvía el stream SSE de Gemini tal cual; la página lo va leyendo de a partes.
       return new Response(r.body, {
@@ -62,6 +78,7 @@ export default async (req) => {
           "content-type": "text/event-stream; charset=utf-8",
           "cache-control": "no-cache",
           "x-modelo": modelo,
+          "x-intentos": intentos.map((i) => `${i.modelo}:${i.status}`).join(",") || "ninguno",
         },
       });
     }
