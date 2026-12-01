@@ -9,7 +9,8 @@ const MAX_CHARS = 4000;        // largo máximo de cada mensaje del usuario
 
 function modelos() {
   const elegido = (process.env.GEMINI_MODEL || "").trim();
-  const lista = [elegido, "gemini-3.8-flash", "gemini-flash-latest", "gemini-flash-lite-latest"];
+  // Primero los modelos rápidos: Netlify corta a los ~10 s y gemini-3.8-flash tarda más en empezar.
+  const lista = ["gemini-flash-latest", "gemini-flash-lite-latest", elegido, "gemini-3.8-flash"];
   return [...new Set(lista.filter(Boolean))];
 }
 
@@ -55,7 +56,7 @@ export default async (req) => {
     const resta = 9000 - (Date.now() - inicio);
     if (resta < 1500) { intentos.push({ modelo, status: 0, detalle: "sin tiempo" }); break; }
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), resta);
+    const timer = setTimeout(() => ctl.abort(), Math.min(resta, 5500));
     let r;
     try {
       r = await fetch(`${API}/${modelo}:streamGenerateContent?alt=sse`, {
