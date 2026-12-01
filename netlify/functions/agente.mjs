@@ -9,7 +9,7 @@ const MAX_CHARS = 4000;        // largo máximo de cada mensaje del usuario
 
 function modelos() {
   const elegido = (process.env.GEMINI_MODEL || "").trim();
-  const lista = [elegido, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+  const lista = [elegido, "gemini-3.8-flash", "gemini-flash-latest", "gemini-flash-lite-latest"];
   return [...new Set(lista.filter(Boolean))];
 }
 
@@ -48,6 +48,7 @@ export default async (req) => {
   });
 
   let ultimo = null;
+  const intentos = [];
   for (const modelo of modelos()) {
     const r = await fetch(`${API}/${modelo}:streamGenerateContent?alt=sse`, {
       method: "POST",
@@ -64,18 +65,19 @@ export default async (req) => {
         },
       });
     }
-    ultimo = { status: r.status, detalle: (await r.text()).slice(0, 300) };
+    ultimo = { modelo, status: r.status, detalle: (await r.text()).slice(0, 300) };
+    intentos.push(ultimo);
     // Si el modelo no existe o no está disponible, se prueba el siguiente. Otros errores cortan.
     if (![404, 429, 500, 503].includes(r.status)) break;
   }
 
-  if (ultimo && ultimo.status === 429) {
+  if (intentos.some((i) => i.status === 429)) {
     return json(429, { error: "limite", message: "Se alcanzó el límite gratuito de Gemini. Probá de nuevo en un minuto." });
   }
   if (ultimo && (ultimo.status === 400 || ultimo.status === 403)) {
     return json(502, { error: "clave", message: "Gemini rechazó el pedido: revisá que la clave GEMINI_API_KEY sea correcta." });
   }
-  return json(502, { error: "gemini", message: "Gemini no respondió. Probá de nuevo en unos segundos.", detalle: ultimo });
+  return json(502, { error: "gemini", message: "Gemini no respondió. Probá de nuevo en unos segundos.", detalle: intentos });
 };
 
 export const config = { path: "/api/agente" };
